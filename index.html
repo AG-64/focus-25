@@ -3,40 +3,26 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>FOCUS 25 — Учись без отвлечений</title>
+  <title>FOCUS 25: Учись без отвлечений</title>
   <style>
-    /* ==========================================================================
-       Дизайн-токены и базовые стили (Светлая спокойная учебная палитра)
-       ========================================================================== */
     :root {
-      --bg-page: #F8FAFC;
-      --bg-card: #FFFFFF;
-      --bg-subtle: #F1F5F9;
-      --border-color: #E2E8F0;
-      --text-main: #0F172A;
-      --text-muted: #475569;
-      --text-light: #94A3B8;
+      --bg: #FAF9F5;
+      --card: #FFFFFF;
+      --subtle: #F1EFEA;
+      --ink: #1E293B;
+      --muted: #475569;
+      --light: #64748B;
+      --border: #1E293B;
+      --border-soft: #CBD5E1;
 
-      --primary: #2563EB;
-      --primary-hover: #1D4ED8;
-      --primary-soft: #EFF6FF;
-
-      --warning: #F59E0B;
-      --warning-hover: #D97706;
-      --warning-soft: #FEF3C7;
-
-      --success: #10B981;
-      --success-hover: #059669;
-      --success-soft: #ECFDF5;
-
-      --danger: #EF4444;
-      --danger-soft: #FEF2F2;
-
-      --radius-lg: 16px;
-      --radius-md: 12px;
-      --radius-sm: 8px;
-      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.05), 0 1px 2px rgba(15, 23, 42, 0.03);
-      --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.06);
+      --blue: #2563EB;
+      --blue-bg: #EFF6FF;
+      --green: #16A34A;
+      --green-bg: #F0FDF4;
+      --amber: #D97706;
+      --amber-bg: #FFFBEB;
+      --red: #DC2626;
+      --red-bg: #FEF2F2;
     }
 
     * {
@@ -46,181 +32,171 @@
     }
 
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
-      background-color: var(--bg-page);
-      color: var(--text-main);
-      line-height: 1.5;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--ink);
+      line-height: 1.45;
       min-height: 100vh;
-      display: flex;
-      flex-direction: column;
     }
 
-    /* ==========================================================================
-       Шапка и навигация по 5 вкладкам
-       ========================================================================== */
+    .container {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+
+    /* Шапка */
     header {
-      background: var(--bg-card);
-      border-bottom: 1px solid var(--border-color);
+      background: var(--card);
+      border-bottom: 2px solid var(--border);
+      padding: 14px 0 0;
       position: sticky;
       top: 0;
-      z-index: 50;
-      box-shadow: var(--shadow-sm);
+      z-index: 40;
     }
 
-    .header-inner {
-      max-width: 1120px;
-      margin: 0 auto;
-      padding: 14px 16px 0;
-    }
-
-    .brand-row {
+    .top-bar {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      margin-bottom: 14px;
       flex-wrap: wrap;
+      margin-bottom: 14px;
     }
 
-    .brand {
+    .logo-block {
       display: flex;
       align-items: center;
       gap: 12px;
     }
 
-    .brand-logo {
-      width: 40px;
-      height: 40px;
-      border-radius: 12px;
-      background: linear-gradient(135deg, var(--primary), #3B82F6);
+    .logo-badge {
+      background: var(--blue);
       color: #fff;
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
       font-weight: 800;
       font-size: 16px;
-      letter-spacing: -0.5px;
-      box-shadow: 0 4px 10px rgba(37, 99, 235, 0.25);
+      padding: 8px 10px;
+      border: 2px solid var(--border);
+      border-radius: 10px;
+      box-shadow: 2px 2px 0 var(--border);
     }
 
-    .brand-title h1 {
+    .logo-block h1 {
       font-size: 18px;
       font-weight: 800;
-      color: var(--text-main);
       line-height: 1.2;
     }
 
-    .brand-title p {
+    .project-tag {
+      display: inline-block;
       font-size: 12px;
-      color: var(--text-muted);
+      font-weight: 600;
+      color: var(--muted);
+      background: var(--subtle);
+      padding: 2px 8px;
+      border-radius: 6px;
+      margin-top: 2px;
     }
 
-    .header-status {
-      display: flex;
-      align-items: center;
-      gap: 8px;
+    /* Переключатель режимов в шапке */
+    .mode-switch {
+      display: inline-flex;
+      background: var(--subtle);
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      padding: 3px;
+      gap: 4px;
+    }
+
+    .mode-switch button {
+      border: none;
+      background: transparent;
+      padding: 7px 12px;
+      border-radius: 7px;
       font-size: 13px;
-      background: var(--bg-subtle);
-      padding: 6px 12px;
-      border-radius: 999px;
-      color: var(--text-muted);
-      font-weight: 500;
+      font-weight: 700;
+      color: var(--muted);
+      cursor: pointer;
+      transition: background 0.15s, color 0.15s;
     }
 
-    .status-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: var(--success);
+    .mode-switch button.active-normal {
+      background: var(--amber);
+      color: #fff;
     }
 
-    .tabs-nav {
+    .mode-switch button.active-focus {
+      background: var(--blue);
+      color: #fff;
+    }
+
+    /* Навигация по 4 вкладкам */
+    .tabs {
       display: flex;
       gap: 6px;
       overflow-x: auto;
       scrollbar-width: none;
-      -ms-overflow-style: none;
-      padding-bottom: 1px;
     }
 
-    .tabs-nav::-webkit-scrollbar {
+    .tabs::-webkit-scrollbar {
       display: none;
     }
 
     .tab-btn {
-      appearance: none;
-      border: none;
+      border: 1.5px solid transparent;
+      border-bottom: none;
       background: transparent;
-      padding: 10px 14px;
+      padding: 9px 14px;
       font-size: 14px;
-      font-weight: 600;
-      color: var(--text-muted);
+      font-weight: 700;
+      color: var(--muted);
       cursor: pointer;
-      border-bottom: 3px solid transparent;
+      border-radius: 10px 10px 0 0;
       white-space: nowrap;
-      border-radius: 8px 8px 0 0;
-      transition: all 0.18s ease;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
     }
 
     .tab-btn:hover {
-      color: var(--primary);
-      background: var(--primary-soft);
+      color: var(--ink);
+      background: var(--subtle);
     }
 
     .tab-btn.active {
-      color: var(--primary);
-      border-bottom-color: var(--primary);
-      background: var(--primary-soft);
+      background: var(--bg);
+      color: var(--blue);
+      border-color: var(--border);
+      position: relative;
+      top: 2px;
+      padding-bottom: 11px;
     }
 
-    /* ==========================================================================
-       Основной контейнер и сетки
-       ========================================================================== */
+    /* Основная часть */
     main {
-      max-width: 1120px;
-      width: 100%;
-      margin: 0 auto;
-      padding: 24px 16px 48px;
-      flex: 1;
+      padding: 22px 0 48px;
     }
 
-    .tab-panel {
+    .panel {
       display: none;
-      animation: fadeIn 0.22s ease;
     }
 
-    .tab-panel.active {
+    .panel.active {
       display: block;
-    }
-
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(4px); }
-      to { opacity: 1; transform: translateY(0); }
     }
 
     .grid-2 {
       display: grid;
-      grid-template-columns: 1.15fr 0.85fr;
-      gap: 20px;
-    }
-
-    .grid-2-equal {
-      display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 20px;
+      gap: 18px;
     }
 
     .grid-4 {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      gap: 16px;
+      gap: 14px;
     }
 
-    @media (max-width: 900px) {
-      .grid-2, .grid-2-equal {
+    @media (max-width: 820px) {
+      .grid-2 {
         grid-template-columns: 1fr;
       }
       .grid-4 {
@@ -228,492 +204,415 @@
       }
     }
 
-    @media (max-width: 520px) {
+    @media (max-width: 480px) {
       .grid-4 {
         grid-template-columns: 1fr;
       }
     }
 
     .card {
-      background: var(--bg-card);
-      border: 1px solid var(--border-color);
-      border-radius: var(--radius-lg);
-      padding: 20px;
-      box-shadow: var(--shadow-sm);
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+      box-shadow: 3px 3px 0 rgba(30, 41, 59, 0.08);
     }
 
-    .card-header {
+    .card-head {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 16px;
+      gap: 10px;
+      margin-bottom: 14px;
       flex-wrap: wrap;
     }
 
-    .card-title {
+    .card-head h2 {
       font-size: 17px;
-      font-weight: 700;
-      color: var(--text-main);
-      display: flex;
-      align-items: center;
-      gap: 8px;
+      font-weight: 800;
     }
 
-    .badge {
-      display: inline-flex;
-      align-items: center;
-      padding: 4px 10px;
-      border-radius: 999px;
+    .pill {
       font-size: 12px;
       font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      border: 1px solid currentColor;
     }
 
-    .badge-blue { background: var(--primary-soft); color: var(--primary); }
-    .badge-green { background: var(--success-soft); color: var(--success-hover); }
-    .badge-amber { background: var(--warning-soft); color: var(--warning-hover); }
-    .badge-red { background: var(--danger-soft); color: var(--danger); }
-    .badge-gray { background: var(--bg-subtle); color: var(--text-muted); }
+    .pill-blue { color: var(--blue); background: var(--blue-bg); }
+    .pill-green { color: var(--green); background: var(--green-bg); }
+    .pill-amber { color: var(--amber); background: var(--amber-bg); }
+    .pill-red { color: var(--red); background: var(--red-bg); }
+    .pill-gray { color: var(--muted); background: var(--subtle); }
 
-    /* ==========================================================================
-       Кнопки и элементы форм
-       ========================================================================== */
+    /* Кнопки и поля ввода */
     .btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
-      padding: 10px 16px;
-      border-radius: var(--radius-md);
+      gap: 6px;
+      padding: 9px 14px;
       font-size: 14px;
-      font-weight: 600;
-      border: 1px solid transparent;
+      font-weight: 700;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      background: var(--card);
+      color: var(--ink);
       cursor: pointer;
-      transition: all 0.16s ease;
-      min-height: 42px;
+      min-height: 40px;
+      transition: transform 0.1s, background 0.15s;
     }
 
     .btn:active {
-      transform: scale(0.98);
+      transform: translateY(1px);
     }
 
-    .btn-primary {
-      background: var(--primary);
+    .btn-blue {
+      background: var(--blue);
       color: #fff;
     }
-    .btn-primary:hover { background: var(--primary-hover); }
+    .btn-blue:hover { background: #1D4ED8; }
 
-    .btn-success {
-      background: var(--success);
+    .btn-green {
+      background: var(--green);
       color: #fff;
     }
-    .btn-success:hover { background: var(--success-hover); }
+    .btn-green:hover { background: #15803D; }
 
-    .btn-warning {
-      background: var(--warning);
+    .btn-amber {
+      background: var(--amber);
       color: #fff;
     }
-    .btn-warning:hover { background: var(--warning-hover); }
+    .btn-amber:hover { background: #B45309; }
 
-    .btn-outline {
-      background: var(--bg-card);
-      border-color: var(--border-color);
-      color: var(--text-main);
-    }
-    .btn-outline:hover { background: var(--bg-subtle); }
-
-    .btn-ghost-danger {
-      background: transparent;
-      color: var(--danger);
+    .btn-sm {
       padding: 6px 10px;
+      font-size: 12px;
       min-height: 32px;
-      font-size: 13px;
+      border-radius: 8px;
     }
-    .btn-ghost-danger:hover { background: var(--danger-soft); }
+
+    .btn-del {
+      border: none;
+      background: transparent;
+      color: var(--red);
+      font-weight: 800;
+      padding: 4px 8px;
+      cursor: pointer;
+      border-radius: 6px;
+    }
+    .btn-del:hover { background: var(--red-bg); }
 
     input[type="text"],
     input[type="number"],
     input[type="date"],
     select {
       width: 100%;
-      padding: 10px 12px;
-      border: 1px solid var(--border-color);
-      border-radius: var(--radius-md);
+      padding: 9px 11px;
+      border: 1.5px solid var(--border-soft);
+      border-radius: 10px;
       font-size: 14px;
-      color: var(--text-main);
+      color: var(--ink);
       background: #fff;
-      min-height: 42px;
+      min-height: 40px;
       outline: none;
-      transition: border-color 0.15s;
     }
 
     input:focus, select:focus {
-      border-color: var(--primary);
-      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+      border-color: var(--blue);
     }
 
-    label {
+    label.field-label {
       display: block;
       font-size: 13px;
-      font-weight: 600;
-      color: var(--text-muted);
-      margin-bottom: 6px;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 5px;
     }
 
-    /* ==========================================================================
-       Вкладка 1: Задачи и подготовка
-       ========================================================================== */
-    .task-form {
-      display: grid;
-      grid-template-columns: 1fr 140px auto;
+    /* Плашка текущего режима */
+    .mode-banner {
+      padding: 12px 16px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border);
+      margin-bottom: 18px;
+      font-size: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .mode-banner.focus {
+      background: var(--blue-bg);
+    }
+
+    .mode-banner.normal {
+      background: var(--amber-bg);
+    }
+
+    /* Чек-лист подготовки */
+    .prep-bar {
+      height: 8px;
+      background: var(--subtle);
+      border: 1px solid var(--border-soft);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 12px;
+    }
+
+    .prep-bar-fill {
+      height: 100%;
+      background: var(--green);
+      width: 0%;
+      transition: width 0.2s;
+    }
+
+    .prep-item {
+      display: flex;
+      align-items: center;
       gap: 10px;
+      padding: 10px 12px;
+      border: 1.5px solid var(--border-soft);
+      border-radius: 10px;
+      margin-bottom: 8px;
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: 500;
+      background: #fff;
+    }
+
+    .prep-item.checked {
+      background: var(--green-bg);
+      border-color: var(--green);
+    }
+
+    .prep-item input {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--green);
+      cursor: pointer;
+    }
+
+    /* Таймер */
+    .timer-box {
+      text-align: center;
+      padding: 10px 0;
+    }
+
+    .phase-tabs {
+      display: inline-flex;
+      background: var(--subtle);
+      border: 1.5px solid var(--border-soft);
+      border-radius: 10px;
+      padding: 3px;
+      gap: 4px;
       margin-bottom: 16px;
     }
 
-    @media (max-width: 600px) {
-      .task-form {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    .task-list {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    .task-item {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      padding: 12px 14px;
-      border: 1px solid var(--border-color);
-      border-radius: var(--radius-md);
-      background: #fff;
-      transition: background 0.15s;
-    }
-
-    .task-item.done {
-      background: var(--bg-subtle);
-      opacity: 0.78;
-    }
-
-    .task-left {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      flex: 1;
-      cursor: pointer;
-    }
-
-    .task-checkbox {
-      width: 20px;
-      height: 20px;
-      accent-color: var(--primary);
-      cursor: pointer;
-      flex-shrink: 0;
-    }
-
-    .task-text {
-      font-size: 14px;
-      font-weight: 500;
-      color: var(--text-main);
-    }
-
-    .task-item.done .task-text {
-      text-decoration: line-through;
-      color: var(--text-muted);
-    }
-
-    .checklist-item {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      padding: 12px 14px;
-      border: 1px solid var(--border-color);
-      border-radius: var(--radius-md);
-      margin-bottom: 10px;
-      cursor: pointer;
-      transition: all 0.15s ease;
-    }
-
-    .checklist-item:hover {
-      border-color: var(--primary);
-      background: var(--primary-soft);
-    }
-
-    .checklist-item.checked {
-      background: var(--success-soft);
-      border-color: #A7F3D0;
-    }
-
-    .checklist-item input {
-      width: 20px;
-      height: 20px;
-      accent-color: var(--success);
-      cursor: pointer;
-    }
-
-    .progress-bar-wrap {
-      height: 8px;
-      background: var(--bg-subtle);
-      border-radius: 999px;
-      overflow: hidden;
-      margin: 10px 0 16px;
-    }
-
-    .progress-bar-fill {
-      height: 100%;
-      background: var(--success);
-      width: 0%;
-      transition: width 0.25s ease;
-    }
-
-    /* ==========================================================================
-       Вкладка 2: Таймер и фокус
-       ========================================================================== */
-    .mode-selector {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
-      margin-bottom: 20px;
-    }
-
-    @media (max-width: 600px) {
-      .mode-selector {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    .mode-card {
-      border: 2px solid var(--border-color);
-      border-radius: var(--radius-md);
-      padding: 14px 16px;
-      cursor: pointer;
-      background: #fff;
-      text-align: left;
-      transition: all 0.18s ease;
-    }
-
-    .mode-card:hover {
-      border-color: #93C5FD;
-    }
-
-    .mode-card.active-focus {
-      border-color: var(--primary);
-      background: var(--primary-soft);
-    }
-
-    .mode-card.active-normal {
-      border-color: var(--warning);
-      background: var(--warning-soft);
-    }
-
-    .mode-card-title {
-      font-size: 15px;
-      font-weight: 700;
-      margin-bottom: 4px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-
-    .mode-card-desc {
-      font-size: 12px;
-      color: var(--text-muted);
-    }
-
-    .timer-box {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      padding: 16px 0;
-    }
-
-    .phase-pills {
-      display: flex;
-      gap: 8px;
-      background: var(--bg-subtle);
-      padding: 5px;
-      border-radius: 999px;
-      margin-bottom: 20px;
-    }
-
-    .phase-pill {
+    .phase-tabs button {
       border: none;
       background: transparent;
-      padding: 7px 16px;
-      border-radius: 999px;
+      padding: 6px 12px;
+      border-radius: 7px;
       font-size: 13px;
-      font-weight: 600;
-      color: var(--text-muted);
+      font-weight: 700;
+      color: var(--muted);
       cursor: pointer;
     }
 
-    .phase-pill.active {
+    .phase-tabs button.active {
       background: #fff;
-      color: var(--primary);
-      box-shadow: var(--shadow-sm);
+      color: var(--ink);
+      box-shadow: 0 1px 2px rgba(0,0,0,0.08);
     }
 
-    .phase-pill.active.break-phase {
-      color: var(--success-hover);
-    }
-
-    .timer-ring-wrap {
-      position: relative;
-      width: 240px;
-      height: 240px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      margin-bottom: 20px;
-    }
-
-    .timer-ring-svg {
-      position: absolute;
-      inset: 0;
-      transform: rotate(-90deg);
-    }
-
-    .timer-display {
-      text-align: center;
-      z-index: 2;
-    }
-
-    .timer-digits {
-      font-size: 46px;
+    .timer-clock {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 56px;
       font-weight: 800;
-      font-variant-numeric: tabular-nums;
       letter-spacing: -1px;
-      color: var(--text-main);
-      line-height: 1.1;
+      padding: 16px 24px;
+      background: var(--subtle);
+      border: 2px solid var(--border);
+      border-radius: 16px;
+      display: inline-block;
+      margin-bottom: 10px;
+      min-width: 230px;
     }
 
-    .timer-sub {
+    .timer-caption {
       font-size: 13px;
       font-weight: 600;
-      color: var(--text-muted);
-      margin-top: 4px;
+      color: var(--muted);
+      margin-bottom: 16px;
     }
 
-    .timer-controls {
+    .timer-btns {
       display: flex;
-      flex-wrap: wrap;
       justify-content: center;
-      gap: 10px;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+
+    /* Счётчик отвлечений */
+    .distraction-big-btn {
+      width: 100%;
+      padding: 16px;
+      font-size: 18px;
+      font-weight: 800;
+      border-radius: 12px;
+      border: 2px solid var(--border);
+      background: var(--amber);
+      color: #fff;
+      cursor: pointer;
+      box-shadow: 3px 3px 0 var(--border);
       margin-bottom: 14px;
     }
 
-    .distraction-panel {
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 16px;
+    .distraction-big-btn:hover {
+      background: #B45309;
     }
 
-    .distraction-btn {
-      width: 100%;
-      padding: 18px;
-      font-size: 17px;
-      font-weight: 800;
-      border-radius: var(--radius-lg);
-      background: var(--warning);
-      color: #fff;
-      border: none;
-      cursor: pointer;
-      box-shadow: 0 6px 16px rgba(245, 158, 11, 0.28);
-      transition: transform 0.12s, background 0.15s;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
+    .distraction-big-btn:active {
+      transform: translate(1px, 1px);
+      box-shadow: 2px 2px 0 var(--border);
     }
 
-    .distraction-btn:hover {
-      background: var(--warning-hover);
-    }
-
-    .distraction-btn:active {
-      transform: scale(0.97);
-    }
-
-    .live-metrics-grid {
+    .mini-stats {
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 14px;
     }
 
-    .live-metric {
-      background: var(--bg-subtle);
-      padding: 14px;
-      border-radius: var(--radius-md);
+    .mini-stat {
+      background: var(--subtle);
+      border: 1px solid var(--border-soft);
+      border-radius: 10px;
+      padding: 10px 8px;
       text-align: center;
     }
 
-    .live-metric-val {
-      font-size: 24px;
-      font-weight: 800;
-      color: var(--text-main);
-      font-variant-numeric: tabular-nums;
+    .mini-stat strong {
+      display: block;
+      font-size: 18px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
     }
 
-    .live-metric-lbl {
-      font-size: 12px;
-      color: var(--text-muted);
-      margin-top: 2px;
+    .mini-stat span {
+      font-size: 11px;
+      color: var(--muted);
+      font-weight: 600;
     }
 
-    /* ==========================================================================
-       Вкладка 3: Дневник наблюдений
-       ========================================================================== */
-    .form-grid {
+    /* Список домашки */
+    .hw-form {
       display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 14px;
+      grid-template-columns: 1fr 120px auto;
+      gap: 8px;
+      margin-bottom: 12px;
     }
 
-    @media (max-width: 600px) {
-      .form-grid {
+    @media (max-width: 540px) {
+      .hw-form {
         grid-template-columns: 1fr;
       }
     }
 
-    .scale-buttons {
+    .hw-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      border: 1.5px solid var(--border-soft);
+      border-radius: 10px;
+      margin-bottom: 8px;
+      background: #fff;
+    }
+
+    .hw-item.done {
+      background: var(--subtle);
+      opacity: 0.75;
+    }
+
+    .hw-item.done .hw-title {
+      text-decoration: line-through;
+      color: var(--light);
+    }
+
+    .hw-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex: 1;
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: 500;
+    }
+
+    .hw-left input {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--blue);
+      cursor: pointer;
+    }
+
+    /* Дневник и шкалы */
+    .diary-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    @media (max-width: 600px) {
+      .diary-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .scale-row {
       display: grid;
       grid-template-columns: repeat(10, 1fr);
       gap: 4px;
     }
 
+    .scale-row-5 {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 6px;
+    }
+
     .scale-btn {
-      padding: 8px 0;
-      border: 1px solid var(--border-color);
+      border: 1.5px solid var(--border-soft);
       background: #fff;
-      border-radius: 6px;
+      border-radius: 8px;
+      padding: 8px 0;
       font-size: 13px;
       font-weight: 700;
       cursor: pointer;
-      color: var(--text-main);
-      transition: all 0.12s;
+      color: var(--ink);
     }
 
-    .scale-btn.active {
-      background: var(--primary);
+    .scale-btn.sel-fatigue {
+      background: var(--amber);
       color: #fff;
-      border-color: var(--primary);
+      border-color: var(--border);
     }
 
-    .scale-btn.active-fatigue {
-      background: var(--warning);
+    .scale-btn.sel-prod {
+      background: var(--blue);
       color: #fff;
-      border-color: var(--warning);
+      border-color: var(--border);
     }
 
-    .table-wrap {
+    .table-box {
       overflow-x: auto;
-      margin-top: 12px;
+      margin-top: 10px;
     }
 
     table {
@@ -723,155 +622,114 @@
     }
 
     th, td {
-      padding: 11px 12px;
+      padding: 10px 10px;
       text-align: left;
-      border-bottom: 1px solid var(--border-color);
+      border-bottom: 1px solid var(--border-soft);
       white-space: nowrap;
     }
 
     th {
-      background: var(--bg-subtle);
-      font-weight: 700;
-      color: var(--text-muted);
-    }
-
-    /* ==========================================================================
-       Вкладка 4: Статистика и графики
-       ========================================================================== */
-    .kpi-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border-color);
-      border-radius: var(--radius-lg);
-      padding: 16px;
-      box-shadow: var(--shadow-sm);
-    }
-
-    .kpi-label {
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--text-muted);
-      margin-bottom: 6px;
-    }
-
-    .kpi-value {
-      font-size: 24px;
+      background: var(--subtle);
       font-weight: 800;
-      color: var(--text-main);
-      line-height: 1.2;
+      color: var(--muted);
     }
 
-    .kpi-sub {
+    /* Карточки статистики */
+    .stat-card {
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+    }
+
+    .stat-card .lbl {
       font-size: 12px;
-      margin-top: 6px;
-      font-weight: 600;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 4px;
     }
 
-    .chart-container {
-      width: 100%;
-      overflow-x: auto;
+    .stat-card .val {
+      font-size: 22px;
+      font-weight: 800;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      margin-bottom: 4px;
     }
 
-    /* ==========================================================================
-       Вкладка 5: Комплекс FOCUS 25 и советы
-       ========================================================================== */
-    .focus-steps {
+    .stat-card .diff {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--green);
+    }
+
+    /* Блоки FOCUS и советы */
+    .focus-grid {
       display: grid;
       grid-template-columns: repeat(5, 1fr);
-      gap: 12px;
-      margin-bottom: 20px;
+      gap: 10px;
     }
 
-    @media (max-width: 900px) {
-      .focus-steps {
+    @media (max-width: 820px) {
+      .focus-grid {
         grid-template-columns: 1fr;
       }
     }
 
-    .focus-step-card {
-      border: 1px solid var(--border-color);
-      border-radius: var(--radius-md);
-      padding: 16px;
-      background: #fff;
-      position: relative;
+    .focus-box {
+      border: 1.5px solid var(--border-soft);
+      border-radius: 12px;
+      padding: 12px;
+      background: var(--bg);
     }
 
-    .focus-letter {
-      width: 36px;
-      height: 36px;
-      border-radius: 10px;
-      background: var(--primary-soft);
-      color: var(--primary);
-      font-weight: 800;
-      font-size: 18px;
-      display: flex;
+    .focus-char {
+      display: inline-flex;
       align-items: center;
       justify-content: center;
-      margin-bottom: 10px;
-    }
-
-    .focus-step-title {
-      font-size: 14px;
-      font-weight: 700;
-      margin-bottom: 4px;
-    }
-
-    .focus-step-en {
-      font-size: 11px;
-      font-weight: 600;
-      color: var(--primary);
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      background: var(--blue);
+      color: #fff;
+      font-weight: 800;
       margin-bottom: 8px;
     }
 
-    .focus-step-desc {
-      font-size: 13px;
-      color: var(--text-muted);
+    .tip-box {
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border-soft);
+      background: var(--subtle);
+      margin-bottom: 10px;
     }
 
-    .advice-list {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
+    .tip-box.good {
+      background: var(--green-bg);
+      border-color: var(--green);
     }
 
-    .advice-item {
-      display: flex;
-      gap: 12px;
-      padding: 14px 16px;
-      border-radius: var(--radius-md);
-      border: 1px solid var(--border-color);
-      background: var(--bg-subtle);
+    .tip-box.warn {
+      background: var(--amber-bg);
+      border-color: var(--amber);
     }
 
-    .advice-item.highlight {
-      background: var(--primary-soft);
-      border-color: #BFDBFE;
-    }
-
-    .advice-item.good {
-      background: var(--success-soft);
-      border-color: #A7F3D0;
-    }
-
-    /* ==========================================================================
-       Уведомление-тост (вместо запрещённого alert)
-       ========================================================================== */
+    /* Всплывающее сообщение */
     .toast {
       position: fixed;
-      bottom: 20px;
-      right: 20px;
-      background: var(--text-main);
+      bottom: 18px;
+      right: 18px;
+      background: var(--ink);
       color: #fff;
-      padding: 12px 18px;
-      border-radius: var(--radius-md);
-      font-size: 14px;
-      font-weight: 500;
-      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.2);
-      z-index: 100;
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 600;
       opacity: 0;
-      transform: translateY(12px);
+      transform: translateY(10px);
       pointer-events: none;
-      transition: all 0.22s ease;
-      max-width: 340px;
+      transition: all 0.2s;
+      z-index: 99;
+      max-width: 320px;
     }
 
     .toast.show {
@@ -882,1231 +740,979 @@
 </head>
 <body>
 
-  <!-- Шапка приложения и вкладки -->
   <header>
-    <div class="header-inner">
-      <div class="brand-row">
-        <div class="brand">
-          <div class="brand-logo">F25</div>
-          <div class="brand-title">
-            <h1>FOCUS 25 — Учись без отвлечений</h1>
-            <p>Цифровой помощник для организации домашнего задания (7–11 классы)</p>
+    <div class="container">
+      <div class="top-bar">
+        <div class="logo-block">
+          <div class="logo-badge">F25</div>
+          <div>
+            <h1>FOCUS 25: Учись без отвлечений</h1>
+            <span class="project-tag">Проект 10 класса</span>
           </div>
         </div>
-        <div class="header-status">
-          <span class="status-dot"></span>
-          <span id="headerSummary">Выполнено задач: 0/0 · Сессий: 6</span>
+
+        <div class="mode-switch" role="group" aria-label="Выбор режима работы">
+          <button type="button" id="hdrNormalBtn" onclick="setMode('normal')">Обычный режим</button>
+          <button type="button" id="hdrFocusBtn" class="active-focus" onclick="setMode('focus')">Режим фокуса</button>
         </div>
       </div>
 
-      <nav class="tabs-nav" role="tablist">
-        <button class="tab-btn active" data-tab="tasks" role="tab">1. Задачи и подготовка</button>
-        <button class="tab-btn" data-tab="timer" role="tab">2. Таймер и фокус</button>
-        <button class="tab-btn" data-tab="diary" role="tab">3. Дневник наблюдений</button>
-        <button class="tab-btn" data-tab="stats" role="tab">4. Статистика и графики</button>
-        <button class="tab-btn" data-tab="guide" role="tab">5. Комплекс FOCUS 25 и советы</button>
+      <nav class="tabs" role="tablist">
+        <button type="button" class="tab-btn active" data-tab="work">Таймер и дела</button>
+        <button type="button" class="tab-btn" data-tab="diary">Дневник</button>
+        <button type="button" class="tab-btn" data-tab="charts">Графики и итоги</button>
+        <button type="button" class="tab-btn" data-tab="tips">Советы и метод</button>
       </nav>
     </div>
   </header>
 
-  <main>
-    <!-- ========================================================================
-         ВКЛАДКА 1: ЗАДАЧИ И ПОДГОТОВКА
-         ======================================================================== -->
-    <section id="tab-tasks" class="tab-panel active">
-      <div class="grid-2">
-        <!-- Планировщик домашних заданий -->
-        <div class="card">
-          <div class="card-header">
-            <h2 class="card-title">Планировщик домашних заданий</h2>
-            <span class="badge badge-blue" id="tasksCounterBadge">Выполнено: 0 из 0</span>
-          </div>
-
-          <form id="taskForm" class="task-form">
-            <input type="text" id="taskInput" placeholder="Например: Алгебра — № 412–415" required />
-            <select id="taskPriority" aria-label="Приоритет задачи">
-              <option value="high">Высокий</option>
-              <option value="medium" selected>Средний</option>
-              <option value="low">Низкий</option>
-            </select>
-            <button type="submit" class="btn btn-primary">Добавить</button>
-          </form>
-
-          <div id="taskList" class="task-list"></div>
-        </div>
-
-        <!-- Интерактивный чек-лист подготовки к работе -->
-        <div class="card">
-          <div class="card-header">
-            <h2 class="card-title">Чек-лист подготовки к работе</h2>
-            <span class="badge badge-green" id="prepBadge">Готовность: 0%</span>
-          </div>
-
-          <p style="font-size: 13px; color: var(--text-muted); margin-bottom: 8px;">
-            Перед стартом режима концентрации уберите внешние триггеры, вызывающие «остаточное внимание»:
-          </p>
-
-          <div class="progress-bar-wrap">
-            <div class="progress-bar-fill" id="prepProgressBar"></div>
-          </div>
-
-          <div id="prepChecklist">
-            <label class="checklist-item">
-              <input type="checkbox" class="prep-check" data-idx="0" />
-              <span>Отключить отвлекающие уведомления мессенджеров</span>
-            </label>
-            <label class="checklist-item">
-              <input type="checkbox" class="prep-check" data-idx="1" />
-              <span>Подготовить учебные материалы и тетради</span>
-            </label>
-            <label class="checklist-item">
-              <input type="checkbox" class="prep-check" data-idx="2" />
-              <span>Убрать лишние предметы со стола</span>
-            </label>
-            <label class="checklist-item">
-              <input type="checkbox" class="prep-check" data-idx="3" />
-              <span>Определить главную цель текущего занятия</span>
-            </label>
-          </div>
-
-          <div style="margin-top: 18px; display: flex; gap: 10px; flex-wrap: wrap;">
-            <button type="button" class="btn btn-primary" style="flex: 1;" onclick="switchTab('timer')">
-              Начать учебную сессию →
-            </button>
-            <button type="button" class="btn btn-outline" onclick="resetChecklist()">
-              Сбросить
-            </button>
+  <main class="container">
+    <!-- =====================================================================
+         ВКЛАДКА 1: ТАЙМЕР И ДЕЛА
+         ===================================================================== -->
+    <section id="panel-work" class="panel active">
+      <div id="modeBanner" class="mode-banner focus">
+        <div>
+          <strong id="modeBannerTitle">Включён режим фокуса (25 минут работы / 5 минут отдыха)</strong>
+          <div id="modeBannerDesc" style="font-size: 13px; color: var(--muted);">
+            Уведомления в мессенджерах выключены, проверяем сообщения только в перерывах.
           </div>
         </div>
-      </div>
-    </section>
-
-    <!-- ========================================================================
-         ВКЛАДКА 2: ТАЙМЕР И ФОКУС
-         ======================================================================== -->
-    <section id="tab-timer" class="tab-panel">
-      <div class="card" style="margin-bottom: 20px;">
-        <div class="card-header" style="margin-bottom: 12px;">
-          <h2 class="card-title">Выбор режима работы (для сравнения эффективности)</h2>
-          <span class="badge badge-gray" id="activeModeBadge">Режим концентрации (FOCUS 25)</span>
-        </div>
-
-        <div class="mode-selector">
-          <button type="button" class="mode-card" id="modeNormalBtn" onclick="setWorkMode('normal')">
-            <div class="mode-card-title">
-              <span>Обычный режим</span>
-              <span class="badge badge-amber">Контрольный замер</span>
-            </div>
-            <div class="mode-card-desc">
-              Уведомления включены, работа без строгих 25-минутных интервалов. Секундомер считает общее время выполнения ДЗ.
-            </div>
-          </button>
-
-          <button type="button" class="mode-card active-focus" id="modeFocusBtn" onclick="setWorkMode('focus')">
-            <div class="mode-card-title">
-              <span>Режим концентрации (FOCUS 25)</span>
-              <span class="badge badge-blue">Рекомендуемый</span>
-            </div>
-            <div class="mode-card-desc">
-              Уведомления отключены. Чередование 25 минут глубокой учёбы и 5 минут отдыха от экрана.
-            </div>
-          </button>
-        </div>
+        <span class="pill pill-blue" id="modeBannerPill">Кругов сегодня: 0</span>
       </div>
 
-      <div class="grid-2-equal">
-        <!-- Таймер 25 / 5 -->
+      <div class="grid-2" style="margin-bottom: 18px;">
+        <!-- Блок таймера 25/5 -->
         <div class="card">
-          <div class="card-header">
-            <h2 class="card-title" id="timerCardTitle">Таймер концентрации</h2>
-            <span class="badge badge-green">Интервалов: <strong id="completedIntervalsCount" style="margin-left:4px;">0</strong></span>
+          <div class="card-head">
+            <h2>Таймер 25/5</h2>
+            <span class="pill pill-green" id="timerPhasePill">Работа</span>
           </div>
 
           <div class="timer-box">
-            <div class="phase-pills" id="phasePillsWrap">
-              <button type="button" class="phase-pill active" id="phaseWorkBtn" onclick="setPhase('work')">Учёба (25:00)</button>
-              <button type="button" class="phase-pill" id="phaseBreakBtn" onclick="setPhase('break')">Перерыв (05:00)</button>
+            <div class="phase-tabs" id="phaseTabs">
+              <button type="button" id="btnPhaseWork" class="active" onclick="setPhase('work')">Работа 25 мин</button>
+              <button type="button" id="btnPhaseBreak" onclick="setPhase('break')">Отдых 5 мин</button>
             </div>
 
-            <div class="timer-ring-wrap">
-              <svg class="timer-ring-svg" width="240" height="240" viewBox="0 0 240 240">
-                <circle cx="120" cy="120" r="106" fill="none" stroke="#E2E8F0" stroke-width="12" />
-                <circle id="timerProgressCircle" cx="120" cy="120" r="106" fill="none" stroke="#2563EB"
-                        stroke-width="12" stroke-linecap="round"
-                        stroke-dasharray="666.02" stroke-dashoffset="0" />
-              </svg>
-              <div class="timer-display">
-                <div class="timer-digits" id="timerDigits">25:00</div>
-                <div class="timer-sub" id="timerStatusText">Готов к работе</div>
+            <div>
+              <div class="timer-clock" id="timerClock">25:00</div>
+            </div>
+            <div class="timer-caption" id="timerStatus">Нажми «Старт», чтобы начать</div>
+
+            <div class="timer-btns">
+              <button type="button" class="btn btn-blue" onclick="startTimer()">Старт</button>
+              <button type="button" class="btn" onclick="pauseTimer()">Пауза</button>
+              <button type="button" class="btn" onclick="resetTimer()">Сброс</button>
+            </div>
+
+            <button type="button" class="btn btn-sm" onclick="runDemo10Sec()">
+              Тест 10 сек (для показа)
+            </button>
+          </div>
+        </div>
+
+        <!-- Блок счётчика отвлечений и чек-листа -->
+        <div style="display: flex; flex-direction: column; gap: 18px;">
+          <div class="card">
+            <div class="card-head">
+              <h2>Счётчик отвлечений</h2>
+              <button type="button" class="btn btn-sm" onclick="resetSessionCounters()">Сбросить</button>
+            </div>
+
+            <button type="button" class="distraction-big-btn" onclick="countDistraction()">
+              Отвлёкся (+1)
+            </button>
+
+            <div class="mini-stats">
+              <div class="mini-stat">
+                <strong id="statDistCount">0</strong>
+                <span>Отвлечений</span>
+              </div>
+              <div class="mini-stat">
+                <strong id="statWorkedMins">0 мин</strong>
+                <span>Прошло времени</span>
+              </div>
+              <div class="mini-stat">
+                <strong id="statDistPerHour">0.0</strong>
+                <span>Отвл. в час</span>
               </div>
             </div>
 
-            <div class="timer-controls">
-              <button type="button" class="btn btn-primary" id="startTimerBtn" onclick="startTimer()">Старт</button>
-              <button type="button" class="btn btn-outline" id="pauseTimerBtn" onclick="pauseTimer()">Пауза</button>
-              <button type="button" class="btn btn-outline" onclick="resetTimer()">Сброс</button>
-            </div>
-
-            <button type="button" class="btn btn-outline" style="font-size: 12px; min-height: 34px; padding: 6px 12px;" onclick="startQuickDemo()">
-              ⚡ Быстрый тест (10 сек) — для демонстрации на защите
-            </button>
-          </div>
-        </div>
-
-        <!-- Счётчик отвлечений и завершение сессии -->
-        <div class="card distraction-panel">
-          <div>
-            <div class="card-header">
-              <h2 class="card-title">Контроль цифровых отвлечений</h2>
-              <span class="badge badge-amber">Живой расчёт</span>
-            </div>
-            <p style="font-size: 13px; color: var(--text-muted); margin-bottom: 16px;">
-              Нажимайте кнопку ниже каждый раз, когда во время учёбы вы отвлеклись на уведомление, мессенджер или телефон вне перерыва.
-            </p>
-
-            <button type="button" class="distraction-btn" onclick="addDistraction()">
-              <span>+1 Отвлечение</span>
+            <button type="button" class="btn btn-green" style="width: 100%;" onclick="sendToDiary()">
+              Закончить и записать в дневник
             </button>
           </div>
 
-          <div class="live-metrics-grid">
-            <div class="live-metric">
-              <div class="live-metric-val" id="liveDistractionsVal">0</div>
-              <div class="live-metric-lbl">Отвлечений за сессию</div>
+          <div class="card">
+            <div class="card-head">
+              <h2>Подготовка (чек-лист)</h2>
+              <span class="pill pill-green" id="prepPctBadge">Готово: 0%</span>
             </div>
-            <div class="live-metric">
-              <div class="live-metric-val" id="liveRateVal">0.0</div>
-              <div class="live-metric-lbl">Отвлечений в час</div>
-            </div>
-            <div class="live-metric">
-              <div class="live-metric-val" id="liveStudyMinutesVal">0 мин</div>
-              <div class="live-metric-lbl">Отработано времени</div>
-            </div>
-            <div class="live-metric">
-              <div class="live-metric-val" id="liveTasksDoneVal">0</div>
-              <div class="live-metric-lbl">Выполнено задач</div>
-            </div>
-          </div>
 
-          <div style="border-top: 1px solid var(--border-color); padding-top: 16px; display: flex; flex-direction: column; gap: 8px;">
-            <button type="button" class="btn btn-success" style="width: 100%;" onclick="finishSessionToDiary()">
-              Завершить и записать в дневник →
-            </button>
-            <button type="button" class="btn btn-ghost-danger" onclick="resetCurrentSession()">
-              Обнулить счётчики текущей сессии
-            </button>
+            <div class="prep-bar">
+              <div class="prep-bar-fill" id="prepBarFill"></div>
+            </div>
+
+            <label class="prep-item">
+              <input type="checkbox" class="prep-cb" data-i="0" />
+              <span>Вырубил уведомления в мессенджерах</span>
+            </label>
+            <label class="prep-item">
+              <input type="checkbox" class="prep-cb" data-i="1" />
+              <span>Убрал лишнее со стола</span>
+            </label>
+            <label class="prep-item">
+              <input type="checkbox" class="prep-cb" data-i="2" />
+              <span>Подготовил учебники и тетради</span>
+            </label>
+            <label class="prep-item" style="margin-bottom: 0;">
+              <input type="checkbox" class="prep-cb" data-i="3" />
+              <span>Выбрал главную задачу на сейчас</span>
+            </label>
           </div>
         </div>
       </div>
+
+      <!-- Список домашки -->
+      <div class="card">
+        <div class="card-head">
+          <h2>Список домашки</h2>
+          <span class="pill pill-blue" id="hwCountPill">Сделано: 0 из 3</span>
+        </div>
+
+        <form id="hwForm" class="hw-form">
+          <input type="text" id="hwInput" placeholder="Что задали? Например: Физика: решить 3 задачи" required />
+          <select id="hwPriority" aria-label="Приоритет">
+            <option value="urgent">Срочно</option>
+            <option value="normal" selected>Обычный</option>
+            <option value="later">Потом</option>
+          </select>
+          <button type="submit" class="btn btn-blue">Добавить</button>
+        </form>
+
+        <div id="hwList"></div>
+      </div>
     </section>
 
-    <!-- ========================================================================
-         ВКЛАДКА 3: ДНЕВНИК НАБЛЮДЕНИЙ
-         ======================================================================== -->
-    <section id="tab-diary" class="tab-panel">
-      <div class="card" style="margin-bottom: 20px;">
-        <div class="card-header">
-          <h2 class="card-title">Запись результатов учебной сессии</h2>
-          <span class="badge badge-blue" id="previewRateBadge">Частота: 0.00 отв./час</span>
+    <!-- =====================================================================
+         ВКЛАДКА 2: ДНЕВНИК
+         ===================================================================== -->
+    <section id="panel-diary" class="panel">
+      <div class="card" style="margin-bottom: 18px;">
+        <div class="card-head">
+          <h2>Записать сегодняшнюю сессию</h2>
+          <span class="pill pill-gray" id="diaryRateHint">Отвлечений в час: 1.33</span>
         </div>
 
         <form id="diaryForm">
-          <div class="form-grid">
+          <div class="diary-grid">
             <div>
-              <label for="diaryDate">Дата занятия</label>
-              <input type="date" id="diaryDate" required />
+              <label class="field-label" for="dDay">День или дата</label>
+              <input type="text" id="dDay" value="День 7" required />
             </div>
 
             <div>
-              <label for="diaryMode">Режим работы</label>
-              <select id="diaryMode">
-                <option value="focus">Концентрация (FOCUS 25)</option>
-                <option value="normal">Обычный режим</option>
+              <label class="field-label" for="dMode">Режим</label>
+              <select id="dMode">
+                <option value="focus">Фокус</option>
+                <option value="normal">Обычный</option>
               </select>
             </div>
 
             <div>
-              <label for="diaryMinutes">Продолжительность работы (мин)</label>
-              <input type="number" id="diaryMinutes" min="1" max="600" value="90" required oninput="updateDiaryPreviewRate()" />
+              <label class="field-label" for="dMinutes">Время в минутах</label>
+              <input type="number" id="dMinutes" min="1" max="600" value="90" required oninput="updateDiaryHint()" />
             </div>
 
             <div>
-              <label for="diaryDistractions">Количество отвлечений</label>
-              <input type="number" id="diaryDistractions" min="0" max="200" value="2" required oninput="updateDiaryPreviewRate()" />
+              <label class="field-label" for="dDistractions">Сколько раз отвлёкся</label>
+              <input type="number" id="dDistractions" min="0" max="200" value="2" required oninput="updateDiaryHint()" />
             </div>
 
             <div>
-              <label for="diaryTasks">Количество выполненных заданий</label>
-              <input type="number" id="diaryTasks" min="0" max="50" value="3" required />
+              <label class="field-label" for="dTasks">Сколько сделал заданий</label>
+              <input type="number" id="dTasks" min="0" max="50" value="3" required />
             </div>
 
             <div>
-              <label>Авторасчёт частоты отвлечений за 1 час</label>
-              <div style="padding: 10px 12px; background: var(--bg-subtle); border-radius: var(--radius-md); font-weight: 700; font-size: 14px; min-height: 42px; display: flex; align-items: center;" id="diaryRateFormulaText">
-                1.33 отвлечения/час (2 / 1.50 ч)
-              </div>
+              <label class="field-label">Оценка продуктивности (1-5): <strong id="prodText">4</strong></label>
+              <div class="scale-row-5" id="prodScale"></div>
             </div>
 
-            <div>
-              <label>Субъективный уровень усталости (1 — бодрый, 10 — сильная усталость): <strong id="fatigueValLabel">5</strong>/10</label>
-              <div class="scale-buttons" id="fatigueScaleBtns"></div>
-            </div>
-
-            <div>
-              <label>Субъективная оценка продуктивности (1 — низкая, 10 — максимальная): <strong id="prodValLabel">8</strong>/10</label>
-              <div class="scale-buttons" id="prodScaleBtns"></div>
+            <div style="grid-column: 1 / -1;">
+              <label class="field-label">Устал (1-10): <strong id="fatigueText">5</strong></label>
+              <div class="scale-row" id="fatigueScale"></div>
             </div>
           </div>
 
-          <div style="margin-top: 18px; display: flex; gap: 10px; flex-wrap: wrap;">
-            <button type="submit" class="btn btn-primary">Сохранить в дневник</button>
+          <div style="margin-top: 14px;">
+            <button type="submit" class="btn btn-blue">Сохранить в дневник</button>
           </div>
         </form>
       </div>
 
-      <!-- История наблюдений -->
       <div class="card">
-        <div class="card-header">
-          <h2 class="card-title">История учебных сессий и эксперимента</h2>
+        <div class="card-head">
+          <h2>Таблица записей</h2>
           <div style="display: flex; gap: 8px; flex-wrap: wrap;">
-            <button type="button" class="btn btn-outline" style="min-height: 34px; font-size: 12px; padding: 6px 12px;" onclick="restoreDemoData()">
-              Загрузить 6 дней эксперимента (демо)
+            <button type="button" class="btn btn-sm" onclick="resetToProjectData()">
+              Сбросить на данные из проекта (6 дней)
+            </button>
+            <button type="button" class="btn btn-sm" style="color: var(--red);" onclick="clearDiary()">
+              Очистить
             </button>
           </div>
         </div>
 
-        <div class="table-wrap">
+        <div class="table-box">
           <table>
             <thead>
               <tr>
-                <th>Дата</th>
+                <th>День</th>
                 <th>Режим</th>
-                <th>Время, мин</th>
                 <th>Заданий</th>
+                <th>Время, мин</th>
                 <th>Отвлечений</th>
-                <th>Частота, отв./ч</th>
-                <th>Усталость</th>
+                <th>Отвлечений в час</th>
+                <th>Устал (1-10)</th>
                 <th>Продуктивность</th>
                 <th></th>
               </tr>
             </thead>
-            <tbody id="diaryTableBody"></tbody>
+            <tbody id="diaryBody"></tbody>
           </table>
         </div>
       </div>
     </section>
 
-    <!-- ========================================================================
-         ВКЛАДКА 4: СТАТИСТИКА И ГРАФИКИ
-         ======================================================================== -->
-    <section id="tab-stats" class="tab-panel">
-      <!-- Карточки ключевых показателей -->
-      <div class="grid-4" style="margin-bottom: 20px;" id="kpiGrid"></div>
+    <!-- =====================================================================
+         ВКЛАДКА 3: ГРАФИКИ И ИТОГИ
+         ===================================================================== -->
+    <section id="panel-charts" class="panel">
+      <div class="grid-4" style="margin-bottom: 18px;" id="summaryCards"></div>
 
-      <!-- Сравнительные диаграммы (Обычный vs Концентрация) -->
-      <div class="grid-2-equal" style="margin-bottom: 20px;">
+      <div class="grid-2">
         <div class="card">
-          <div class="card-header">
-            <h2 class="card-title">Сравнение: время и отвлечения</h2>
-            <span class="badge badge-blue">Обычный vs FOCUS 25</span>
+          <div class="card-head">
+            <h2>1. Среднее время на домашку (мин)</h2>
+            <span class="pill pill-blue">Обычный vs Фокус</span>
           </div>
-          <div class="chart-container" id="comparisonChart1"></div>
+          <div id="svgChartTime"></div>
         </div>
 
         <div class="card">
-          <div class="card-header">
-            <h2 class="card-title">Сравнение: частота в час и усталость</h2>
-            <span class="badge badge-green">Почасовой индекс</span>
+          <div class="card-head">
+            <h2>2. Отвлечения за вечер (раз)</h2>
+            <span class="pill pill-blue">Обычный vs Фокус</span>
           </div>
-          <div class="chart-container" id="comparisonChart2"></div>
+          <div id="svgChartDist"></div>
         </div>
-      </div>
 
-      <!-- Динамика по дням -->
-      <div class="card">
-        <div class="card-header">
-          <h2 class="card-title">Динамика отвлечений и уровня усталости по дням</h2>
-          <span class="badge badge-gray">По записям дневника</span>
+        <div class="card">
+          <div class="card-head">
+            <h2>3. Частота отвлечений (в час)</h2>
+            <span class="pill pill-green">Почасовой расчёт</span>
+          </div>
+          <div id="svgChartRate"></div>
         </div>
-        <div class="chart-container" id="trendChart"></div>
+
+        <div class="card">
+          <div class="card-head">
+            <h2>4. Усталость после уроков (1-10)</h2>
+            <span class="pill pill-green">Средний балл</span>
+          </div>
+          <div id="svgChartFatigue"></div>
+        </div>
       </div>
     </section>
 
-    <!-- ========================================================================
-         ВКЛАДКА 5: КОМПЛЕКС FOCUS 25 И СОВЕТЫ
-         ======================================================================== -->
-    <section id="tab-guide" class="tab-panel">
-      <div class="card" style="margin-bottom: 20px;">
-        <div class="card-header">
-          <h2 class="card-title">Комплекс организации учебной деятельности FOCUS 25</h2>
-          <span class="badge badge-blue">5 этапов работы</span>
+    <!-- =====================================================================
+         ВКЛАДКА 4: СОВЕТЫ И МЕТОД
+         ===================================================================== -->
+    <section id="panel-tips" class="panel">
+      <div class="card" style="margin-bottom: 18px;">
+        <div class="card-head">
+          <h2>Персональные советы по твоим записям</h2>
+          <span class="pill pill-green">Обновляется само</span>
         </div>
-        <p style="font-size: 13px; color: var(--text-muted); margin-bottom: 16px;">
-          Комплекс объединяет принципы цифровой гигиены, технику Pomodoro (25/5 мин) и количественное самонаблюдение для снижения феномена «остаточного внимания».
-        </p>
-
-        <div class="focus-steps">
-          <div class="focus-step-card">
-            <div class="focus-letter">F</div>
-            <div class="focus-step-title">Фильтруй уведомления</div>
-            <div class="focus-step-en">Filter Notifications</div>
-            <div class="focus-step-desc">Отключение всплывающих сигналов мессенджеров перед началом учёбы с сохранением связи только для важных звонков.</div>
-          </div>
-
-          <div class="focus-step-card">
-            <div class="focus-letter">O</div>
-            <div class="focus-step-title">Организуй задачи</div>
-            <div class="focus-step-en">Organise Your Tasks</div>
-            <div class="focus-step-desc">Составление списка домашних заданий, определение их приоритетности и последовательности выполнения до старта.</div>
-          </div>
-
-          <div class="focus-step-card">
-            <div class="focus-letter">C</div>
-            <div class="focus-step-title">Концентрируйся 25 мин</div>
-            <div class="focus-step-en">Concentrate for 25 Minutes</div>
-            <div class="focus-step-desc">Выполнение одной учебной задачи в течение 25 минут без переключения на чаты, ленту и посторонние вкладки.</div>
-          </div>
-
-          <div class="focus-step-card">
-            <div class="focus-letter">U</div>
-            <div class="focus-step-title">Короткие перерывы</div>
-            <div class="focus-step-en">Use Short Breaks</div>
-            <div class="focus-step-desc">Пятиминутный отдых между рабочими интервалами для смены положения тела, разминки и отдыха глаз от экрана.</div>
-          </div>
-
-          <div class="focus-step-card">
-            <div class="focus-letter">S</div>
-            <div class="focus-step-title">Анализируй прогресс</div>
-            <div class="focus-step-en">Study Your Progress</div>
-            <div class="focus-step-desc">Фиксация продолжительности работы, частоты отвлечений, выполненных заданий и уровня усталости в дневнике.</div>
-          </div>
-        </div>
+        <div id="dynamicTips"></div>
       </div>
 
       <div class="card">
-        <div class="card-header">
-          <h2 class="card-title">Персональные рекомендации на основе вашей статистики</h2>
-          <span class="badge badge-green">Автоанализ дневника</span>
+        <div class="card-head">
+          <h2>Как работает схема FOCUS 25</h2>
+          <span class="pill pill-blue">5 простых шагов</span>
         </div>
-        <div id="recommendationsList" class="advice-list"></div>
+        <p style="font-size: 14px; color: var(--muted); margin-bottom: 14px;">
+          Когда телефон лежит рядом и приходят сообщения, мозг всё равно отвлекается на них, даже если просто глянул на экран. Схема ниже помогает делать уроки быстрее и меньше уставать.
+        </p>
+
+        <div class="focus-grid">
+          <div class="focus-box">
+            <div class="focus-char">F</div>
+            <div style="font-weight: 800; font-size: 14px; margin-bottom: 4px;">Filter (Уведомления)</div>
+            <div style="font-size: 13px; color: var(--muted);">Выруби всплывающие сообщения в мессенджерах на время учёбы, оставь только важные звонки.</div>
+          </div>
+
+          <div class="focus-box">
+            <div class="focus-char">O</div>
+            <div style="font-weight: 800; font-size: 14px; margin-bottom: 4px;">Organise (Список дел)</div>
+            <div style="font-size: 13px; color: var(--muted);">Запиши, какие предметы нужно сделать сегодня, и начни с самого сложного.</div>
+          </div>
+
+          <div class="focus-box">
+            <div class="focus-char">C</div>
+            <div style="font-weight: 800; font-size: 14px; margin-bottom: 4px;">Concentrate (25 минут)</div>
+            <div style="font-size: 13px; color: var(--muted);">Делай одну задачу 25 минут подряд, не открывая чаты и ленту.</div>
+          </div>
+
+          <div class="focus-box">
+            <div class="focus-char">U</div>
+            <div style="font-weight: 800; font-size: 14px; margin-bottom: 4px;">Use Breaks (Перерыв)</div>
+            <div style="font-size: 13px; color: var(--muted);">Отдохни 5 минут: встань из-за стола, разомнись и ответь на сообщения.</div>
+          </div>
+
+          <div class="focus-box">
+            <div class="focus-char">S</div>
+            <div style="font-weight: 800; font-size: 14px; margin-bottom: 4px;">Study Progress (Итог)</div>
+            <div style="font-size: 13px; color: var(--muted);">Запиши в дневник время, отвлечения и усталость, чтобы видеть свой прогресс.</div>
+          </div>
+        </div>
       </div>
     </section>
   </main>
 
-  <!-- Всплывающее уведомление -->
-  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <div id="toast" class="toast"></div>
 
   <script>
-    /* ==========================================================================
-       Состояние приложения и предзагруженные данные 6-дневного эксперимента
-       ========================================================================== */
-    const STORAGE_KEYS = {
-      TASKS: 'focus25_tasks_v1',
-      PREP: 'focus25_prep_v1',
-      DIARY: 'focus25_diary_v1'
+    const KEYS = {
+      HW: 'f25_student_hw',
+      PREP: 'f25_student_prep',
+      DIARY: 'f25_student_diary'
     };
 
-    const DEFAULT_TASKS = [
-      { id: 1, text: 'Алгебра — решить номера по теме «Тригонометрические уравнения»', priority: 'high', done: false },
-      { id: 2, text: 'История — составить конспект параграфа и ответить на вопросы', priority: 'medium', done: false },
-      { id: 3, text: 'Английский язык — выучить 15 новых слов к диктанту', priority: 'low', done: true }
+    const INITIAL_HW = [
+      { id: 1, text: 'Алгебра: решить 4 номера по логарифмам', priority: 'urgent', done: false },
+      { id: 2, text: 'История: прочитать параграф 18', priority: 'normal', done: false },
+      { id: 3, text: 'Английский: выучить слова к диктанту', priority: 'later', done: true }
     ];
 
-    // Реалистичные 6 дней эксперимента:
-    // Дни 1–3 (Обычный режим): среднее 150 мин, 12 отвлечений (4.8/ч), усталость 8 баллов
-    // Дни 4–6 (Режим концентрации): среднее 90 мин, 2 отвлечения (1.33/ч), усталость 5 баллов
-    const DEFAULT_DIARY = [
-      { id: 101, date: '2026-12-01', mode: 'normal', minutes: 155, tasks: 3, distractions: 13, fatigue: 8, productivity: 5 },
-      { id: 102, date: '2026-12-02', mode: 'normal', minutes: 145, tasks: 3, distractions: 11, fatigue: 8, productivity: 5 },
-      { id: 103, date: '2026-12-03', mode: 'normal', minutes: 150, tasks: 3, distractions: 12, fatigue: 8, productivity: 6 },
-      { id: 104, date: '2026-12-04', mode: 'focus',  minutes: 95,  tasks: 3, distractions: 3,  fatigue: 6, productivity: 8 },
-      { id: 105, date: '2026-12-05', mode: 'focus',  minutes: 90,  tasks: 4, distractions: 2,  fatigue: 5, productivity: 9 },
-      { id: 106, date: '2026-12-06', mode: 'focus',  minutes: 85,  tasks: 3, distractions: 1,  fatigue: 4, productivity: 9 }
+    const PROJECT_DIARY = [
+      { id: 1, day: 'День 1', mode: 'normal', tasks: 3, minutes: 155, distractions: 13, fatigue: 8, prod: 3 },
+      { id: 2, day: 'День 2', mode: 'normal', tasks: 3, minutes: 145, distractions: 11, fatigue: 8, prod: 3 },
+      { id: 3, day: 'День 3', mode: 'normal', tasks: 3, minutes: 150, distractions: 12, fatigue: 8, prod: 3 },
+      { id: 4, day: 'День 4', mode: 'focus',  tasks: 3, minutes: 95,  distractions: 3,  fatigue: 6, prod: 4 },
+      { id: 5, day: 'День 5', mode: 'focus',  tasks: 4, minutes: 90,  distractions: 2,  fatigue: 5, prod: 5 },
+      { id: 6, day: 'День 6', mode: 'focus',  tasks: 3, minutes: 85,  distractions: 1,  fatigue: 4, prod: 5 }
     ];
 
-    let state = {
-      tasks: [],
+    const app = {
+      mode: 'focus',      // 'focus' или 'normal'
+      phase: 'work',      // 'work' или 'break'
+      secondsLeft: 25 * 60,
+      normalSeconds: 0,
+      workedSeconds: 0,
+      circles: 0,
+      distractions: 0,
+      running: false,
+      intervalId: null,
       prep: [false, false, false, false],
+      hw: [],
       diary: [],
-      // Состояние активной сессии таймера
-      workMode: 'focus', // 'focus' | 'normal'
-      phase: 'work',     // 'work' | 'break'
-      timerSecondsLeft: 25 * 60,
-      timerTotalSeconds: 25 * 60,
-      normalElapsedSeconds: 0,
-      studySecondsAccumulated: 0,
-      completedIntervals: 0,
-      sessionDistractions: 0,
-      isRunning: false,
-      timerHandle: null,
-      // Форма дневника
-      selectedFatigue: 5,
-      selectedProductivity: 8
+      selFatigue: 5,
+      selProd: 4
     };
 
-    /* ==========================================================================
-       Утилиты: уведомления, безопасный вывод текста, работа с localStorage
-       ========================================================================== */
-    let toastTimeout = null;
-    function showToast(message) {
+    let toastTimer = null;
+    function toast(msg) {
       const el = document.getElementById('toast');
-      el.textContent = message;
+      el.textContent = msg;
       el.classList.add('show');
-      clearTimeout(toastTimeout);
-      toastTimeout = setTimeout(() => el.classList.remove('show'), 3200);
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove('show'), 2800);
     }
 
-    function escapeHtml(str) {
-      const div = document.createElement('div');
-      div.textContent = str;
-      return div.innerHTML;
+    function esc(str) {
+      const d = document.createElement('div');
+      d.textContent = str;
+      return d.innerHTML;
     }
 
-    function loadFromStorage() {
+    function loadData() {
       try {
-        const savedTasks = localStorage.getItem(STORAGE_KEYS.TASKS);
-        state.tasks = savedTasks ? JSON.parse(savedTasks) : [...DEFAULT_TASKS];
+        const hw = localStorage.getItem(KEYS.HW);
+        app.hw = hw ? JSON.parse(hw) : [...INITIAL_HW];
 
-        const savedPrep = localStorage.getItem(STORAGE_KEYS.PREP);
-        state.prep = savedPrep ? JSON.parse(savedPrep) : [false, false, false, false];
+        const prep = localStorage.getItem(KEYS.PREP);
+        app.prep = prep ? JSON.parse(prep) : [false, false, false, false];
 
-        const savedDiary = localStorage.getItem(STORAGE_KEYS.DIARY);
-        state.diary = savedDiary ? JSON.parse(savedDiary) : [...DEFAULT_DIARY];
+        const diary = localStorage.getItem(KEYS.DIARY);
+        app.diary = diary ? JSON.parse(diary) : [...PROJECT_DIARY];
       } catch (e) {
-        state.tasks = [...DEFAULT_TASKS];
-        state.diary = [...DEFAULT_DIARY];
+        app.hw = [...INITIAL_HW];
+        app.diary = [...PROJECT_DIARY];
       }
     }
 
-    function saveTasks() {
-      try { localStorage.setItem(STORAGE_KEYS.TASKS, JSON.stringify(state.tasks)); } catch (e) {}
-      updateHeaderSummary();
+    function saveData() {
+      try {
+        localStorage.setItem(KEYS.HW, JSON.stringify(app.hw));
+        localStorage.setItem(KEYS.PREP, JSON.stringify(app.prep));
+        localStorage.setItem(KEYS.DIARY, JSON.stringify(app.diary));
+      } catch (e) {}
     }
 
-    function savePrep() {
-      try { localStorage.setItem(STORAGE_KEYS.PREP, JSON.stringify(state.prep)); } catch (e) {}
-    }
-
-    function saveDiary() {
-      try { localStorage.setItem(STORAGE_KEYS.DIARY, JSON.stringify(state.diary)); } catch (e) {}
-      updateHeaderSummary();
-    }
-
-    function updateHeaderSummary() {
-      const doneTasks = state.tasks.filter(t => t.done).length;
-      document.getElementById('headerSummary').textContent =
-        `Выполнено задач: ${doneTasks}/${state.tasks.length} · Записей в дневнике: ${state.diary.length}`;
-    }
-
-    /* ==========================================================================
-       Переключение вкладок
-       ========================================================================== */
-    function switchTab(tabId) {
-      document.querySelectorAll('.tab-btn').forEach(btn => {
-        btn.classList.toggle('active', btn.dataset.tab === tabId);
-      });
-      document.querySelectorAll('.tab-panel').forEach(panel => {
-        panel.classList.toggle('active', panel.id === 'tab-' + tabId);
-      });
-
-      if (tabId === 'stats') renderStatistics();
-      if (tabId === 'guide') renderRecommendations();
-      if (tabId === 'timer') updateLiveSessionMetrics();
-    }
-
+    /* Навигация */
     document.querySelectorAll('.tab-btn').forEach(btn => {
-      btn.addEventListener('click', () => switchTab(btn.dataset.tab));
-    });
-
-    /* ==========================================================================
-       Вкладка 1: Планировщик задач и чек-лист подготовки
-       ========================================================================== */
-    function renderTasks() {
-      const listEl = document.getElementById('taskList');
-      const doneCount = state.tasks.filter(t => t.done).length;
-      document.getElementById('tasksCounterBadge').textContent = `Выполнено: ${doneCount} из ${state.tasks.length}`;
-      document.getElementById('liveTasksDoneVal').textContent = doneCount;
-
-      if (state.tasks.length === 0) {
-        listEl.innerHTML = `<div style="text-align:center; padding: 24px; color: var(--text-light); font-size: 14px;">Список домашних заданий пуст. Добавьте первую задачу выше.</div>`;
-        return;
-      }
-
-      const priorityMap = {
-        high: { label: 'Высокий', cls: 'badge-red' },
-        medium: { label: 'Средний', cls: 'badge-amber' },
-        low: { label: 'Низкий', cls: 'badge-gray' }
-      };
-
-      listEl.innerHTML = state.tasks.map(task => {
-        const p = priorityMap[task.priority] || priorityMap.medium;
-        return `
-          <div class="task-item ${task.done ? 'done' : ''}">
-            <label class="task-left">
-              <input type="checkbox" class="task-checkbox" ${task.done ? 'checked' : ''} onchange="toggleTask(${task.id})" />
-              <span class="task-text">${escapeHtml(task.text)}</span>
-            </label>
-            <div style="display:flex; align-items:center; gap:8px;">
-              <span class="badge ${p.cls}">${p.label}</span>
-              <button type="button" class="btn btn-ghost-danger" onclick="deleteTask(${task.id})" title="Удалить задачу">✕</button>
-            </div>
-          </div>
-        `;
-      }).join('');
-    }
-
-    document.getElementById('taskForm').addEventListener('submit', (e) => {
-      e.preventDefault();
-      const input = document.getElementById('taskInput');
-      const priority = document.getElementById('taskPriority').value;
-      const text = input.value.trim();
-      if (!text) return;
-
-      state.tasks.unshift({
-        id: Date.now(),
-        text,
-        priority,
-        done: false
-      });
-      input.value = '';
-      saveTasks();
-      renderTasks();
-      showToast('Задача добавлена в список');
-    });
-
-    function toggleTask(id) {
-      const item = state.tasks.find(t => t.id === id);
-      if (item) {
-        item.done = !item.done;
-        saveTasks();
-        renderTasks();
-      }
-    }
-
-    function deleteTask(id) {
-      state.tasks = state.tasks.filter(t => t.id !== id);
-      saveTasks();
-      renderTasks();
-    }
-
-    function renderChecklist() {
-      const checks = document.querySelectorAll('.prep-check');
-      let checkedCount = 0;
-      checks.forEach((cb, idx) => {
-        cb.checked = !!state.prep[idx];
-        cb.closest('.checklist-item').classList.toggle('checked', cb.checked);
-        if (cb.checked) checkedCount++;
-      });
-      const pct = Math.round((checkedCount / 4) * 100);
-      document.getElementById('prepBadge').textContent = `Готовность: ${pct}%`;
-      document.getElementById('prepProgressBar').style.width = pct + '%';
-    }
-
-    document.querySelectorAll('.prep-check').forEach((cb) => {
-      cb.addEventListener('change', (e) => {
-        const idx = Number(e.target.dataset.idx);
-        state.prep[idx] = e.target.checked;
-        savePrep();
-        renderChecklist();
+      btn.addEventListener('click', () => {
+        const target = btn.dataset.tab;
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b === btn));
+        document.querySelectorAll('.panel').forEach(p => p.classList.toggle('active', p.id === 'panel-' + target));
+        if (target === 'charts') renderCharts();
+        if (target === 'tips') renderTips();
       });
     });
 
-    function resetChecklist() {
-      state.prep = [false, false, false, false];
-      savePrep();
-      renderChecklist();
-    }
+    /* Переключение режима в шапке */
+    function setMode(mode) {
+      pauseTimer();
+      app.mode = mode;
 
-    /* ==========================================================================
-       Вкладка 2: Таймер (Обычный режим / FOCUS 25) и счётчик отвлечений
-       ========================================================================== */
-    const RING_CIRCUMFERENCE = 2 * Math.PI * 106; // ~666.02
-
-    function formatMMSS(totalSeconds) {
-      const mins = Math.floor(totalSeconds / 60);
-      const secs = totalSeconds % 60;
-      return `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
-    }
-
-    function setWorkMode(mode) {
-      if (state.isRunning) {
-        pauseTimer();
-      }
-      state.workMode = mode;
-
-      const normalBtn = document.getElementById('modeNormalBtn');
-      const focusBtn = document.getElementById('modeFocusBtn');
-      const badge = document.getElementById('activeModeBadge');
-      const pillsWrap = document.getElementById('phasePillsWrap');
-      const title = document.getElementById('timerCardTitle');
+      const btnNorm = document.getElementById('hdrNormalBtn');
+      const btnFoc = document.getElementById('hdrFocusBtn');
+      const banner = document.getElementById('modeBanner');
+      const title = document.getElementById('modeBannerTitle');
+      const desc = document.getElementById('modeBannerDesc');
+      const phaseTabs = document.getElementById('phaseTabs');
 
       if (mode === 'focus') {
-        focusBtn.className = 'mode-card active-focus';
-        normalBtn.className = 'mode-card';
-        badge.className = 'badge badge-blue';
-        badge.textContent = 'Режим концентрации (FOCUS 25)';
-        pillsWrap.style.display = 'flex';
-        title.textContent = 'Таймер концентрации (25 / 5)';
+        btnFoc.className = 'active-focus';
+        btnNorm.className = '';
+        banner.className = 'mode-banner focus';
+        title.textContent = 'Включён режим фокуса (25 минут работы / 5 минут отдыха)';
+        desc.textContent = 'Уведомления в мессенджерах выключены, проверяем сообщения только в перерывах.';
+        phaseTabs.style.display = 'inline-flex';
         setPhase('work');
       } else {
-        normalBtn.className = 'mode-card active-normal';
-        focusBtn.className = 'mode-card';
-        badge.className = 'badge badge-amber';
-        badge.textContent = 'Обычный режим (контрольный замер)';
-        pillsWrap.style.display = 'none';
-        title.textContent = 'Секундомер обычного режима';
-        state.normalElapsedSeconds = 0;
-        updateTimerUI();
+        btnNorm.className = 'active-normal';
+        btnFoc.className = '';
+        banner.className = 'mode-banner normal';
+        title.textContent = 'Включён обычный режим (контрольный замер)';
+        desc.textContent = 'Уведомления включены, делаешь уроки как обычно без интервалов. Секундомер считает общее время.';
+        phaseTabs.style.display = 'none';
+        document.getElementById('timerPhasePill').textContent = 'Секундомер';
+        app.normalSeconds = 0;
+        renderTimer();
       }
+      document.getElementById('dMode').value = mode;
+    }
+
+    /* Таймер */
+    function formatTime(sec) {
+      const m = Math.floor(sec / 60);
+      const s = sec % 60;
+      return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
     }
 
     function setPhase(phase) {
-      if (state.isRunning) pauseTimer();
-      state.phase = phase;
-      state.timerTotalSeconds = phase === 'work' ? 25 * 60 : 5 * 60;
-      state.timerSecondsLeft = state.timerTotalSeconds;
-
-      const workBtn = document.getElementById('phaseWorkBtn');
-      const breakBtn = document.getElementById('phaseBreakBtn');
-      workBtn.classList.toggle('active', phase === 'work');
-      breakBtn.classList.toggle('active', phase === 'break');
-      breakBtn.classList.toggle('break-phase', phase === 'break');
-
-      updateTimerUI();
+      pauseTimer();
+      app.phase = phase;
+      app.secondsLeft = phase === 'work' ? 25 * 60 : 5 * 60;
+      document.getElementById('btnPhaseWork').classList.toggle('active', phase === 'work');
+      document.getElementById('btnPhaseBreak').classList.toggle('active', phase === 'break');
+      document.getElementById('timerPhasePill').textContent = phase === 'work' ? 'Работа' : 'Отдых';
+      renderTimer();
     }
 
-    function playCompletionTone() {
+    function playBeep() {
       try {
-        const AudioCtx = window.AudioContext || window.webkitAudioContext;
-        const ctx = new AudioCtx();
-        const notes = [523.25, 659.25, 783.99];
-        notes.forEach((freq, i) => {
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        const ctx = new Ctx();
+        [523, 659, 784].forEach((freq, i) => {
           const osc = ctx.createOscillator();
           const gain = ctx.createGain();
-          osc.type = 'sine';
           osc.frequency.value = freq;
-          gain.gain.setValueAtTime(0.12, ctx.currentTime + i * 0.16);
-          gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + i * 0.16 + 0.35);
+          gain.gain.setValueAtTime(0.12, ctx.currentTime + i * 0.15);
+          gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + i * 0.15 + 0.3);
           osc.connect(gain);
           gain.connect(ctx.destination);
-          osc.start(ctx.currentTime + i * 0.16);
-          osc.stop(ctx.currentTime + i * 0.16 + 0.36);
+          osc.start(ctx.currentTime + i * 0.15);
+          osc.stop(ctx.currentTime + i * 0.15 + 0.32);
         });
       } catch (e) {}
     }
 
-    function updateTimerUI() {
-      const digitsEl = document.getElementById('timerDigits');
-      const statusEl = document.getElementById('timerStatusText');
-      const circleEl = document.getElementById('timerProgressCircle');
+    function renderTimer() {
+      const clock = document.getElementById('timerClock');
+      const status = document.getElementById('timerStatus');
 
-      if (state.workMode === 'normal') {
-        digitsEl.textContent = formatMMSS(state.normalElapsedSeconds);
-        statusEl.textContent = state.isRunning ? 'Идёт обычный замер времени' : 'Обычный режим (нажмите Старт)';
-        circleEl.style.stroke = '#F59E0B';
-        const progress = (state.normalElapsedSeconds % 3600) / 3600;
-        circleEl.style.strokeDashoffset = RING_CIRCUMFERENCE * (1 - progress);
+      if (app.mode === 'normal') {
+        clock.textContent = formatTime(app.normalSeconds);
+        status.textContent = app.running ? 'Идёт обычный замер времени' : 'Нажми «Старт», чтобы засечь время';
       } else {
-        digitsEl.textContent = formatMMSS(state.timerSecondsLeft);
-        if (state.phase === 'work') {
-          circleEl.style.stroke = '#2563EB';
-          statusEl.textContent = state.isRunning ? 'Фокус на одной задаче' : 'Учебный интервал (25 мин)';
+        clock.textContent = formatTime(app.secondsLeft);
+        if (app.phase === 'work') {
+          status.textContent = app.running ? 'Не отвлекайся на чаты, делай задачу' : 'Готов к 25 минутам работы';
         } else {
-          circleEl.style.stroke = '#10B981';
-          statusEl.textContent = state.isRunning ? 'Отдых от экрана и разминка' : 'Короткий перерыв (5 мин)';
+          status.textContent = app.running ? 'Отдохни от экрана и разомнись' : 'Перерыв 5 минут';
         }
-        const ratio = state.timerTotalSeconds > 0 ? (state.timerSecondsLeft / state.timerTotalSeconds) : 1;
-        circleEl.style.strokeDashoffset = RING_CIRCUMFERENCE * (1 - ratio);
       }
 
-      document.getElementById('completedIntervalsCount').textContent = state.completedIntervals;
-      updateLiveSessionMetrics();
+      document.getElementById('modeBannerPill').textContent = `Кругов сегодня: ${app.circles}`;
+      renderLiveCounters();
     }
 
-    function tickTimer() {
-      if (state.workMode === 'normal') {
-        state.normalElapsedSeconds += 1;
-        state.studySecondsAccumulated += 1;
-        updateTimerUI();
+    function tick() {
+      if (app.mode === 'normal') {
+        app.normalSeconds += 1;
+        app.workedSeconds += 1;
+        renderTimer();
         return;
       }
 
-      if (state.timerSecondsLeft > 0) {
-        state.timerSecondsLeft -= 1;
-        if (state.phase === 'work') {
-          state.studySecondsAccumulated += 1;
-        }
-        updateTimerUI();
+      if (app.secondsLeft > 0) {
+        app.secondsLeft -= 1;
+        if (app.phase === 'work') app.workedSeconds += 1;
+        renderTimer();
       } else {
         pauseTimer();
-        playCompletionTone();
-        if (state.phase === 'work') {
-          state.completedIntervals += 1;
-          showToast('Интервал концентрации завершён! Время 5-минутного перерыва.');
+        playBeep();
+        if (app.phase === 'work') {
+          app.circles += 1;
+          toast('Круг завершён! Пора отдохнуть 5 минут.');
           setPhase('break');
         } else {
-          showToast('Перерыв окончен! Можно начинать следующий 25-минутный интервал.');
+          toast('Отдых закончился! Можно запускать следующий круг.');
           setPhase('work');
         }
       }
     }
 
     function startTimer() {
-      if (state.isRunning) return;
-      state.isRunning = true;
-      updateTimerUI();
-      state.timerHandle = setInterval(tickTimer, 1000);
+      if (app.running) return;
+      app.running = true;
+      renderTimer();
+      app.intervalId = setInterval(tick, 1000);
     }
 
     function pauseTimer() {
-      state.isRunning = false;
-      clearInterval(state.timerHandle);
-      state.timerHandle = null;
-      updateTimerUI();
+      app.running = false;
+      clearInterval(app.intervalId);
+      app.intervalId = null;
+      renderTimer();
     }
 
     function resetTimer() {
       pauseTimer();
-      if (state.workMode === 'normal') {
-        state.normalElapsedSeconds = 0;
+      if (app.mode === 'normal') {
+        app.normalSeconds = 0;
       } else {
-        state.timerTotalSeconds = state.phase === 'work' ? 25 * 60 : 5 * 60;
-        state.timerSecondsLeft = state.timerTotalSeconds;
+        app.secondsLeft = app.phase === 'work' ? 25 * 60 : 5 * 60;
       }
-      updateTimerUI();
+      renderTimer();
     }
 
-    // Кнопка быстрого теста (10 сек) для демонстрации работы таймера на защите проекта
-    function startQuickDemo() {
+    function runDemo10Sec() {
       pauseTimer();
-      setWorkMode('focus');
-      state.phase = 'work';
-      state.timerTotalSeconds = 10;
-      state.timerSecondsLeft = 10;
-      document.getElementById('phaseWorkBtn').classList.add('active');
-      document.getElementById('phaseBreakBtn').classList.remove('active');
+      if (app.mode !== 'focus') setMode('focus');
+      app.phase = 'work';
+      app.secondsLeft = 10;
+      document.getElementById('btnPhaseWork').classList.add('active');
+      document.getElementById('btnPhaseBreak').classList.remove('active');
+      document.getElementById('timerPhasePill').textContent = 'Тест 10 сек';
       startTimer();
-      showToast('Запущен демонстрационный интервал на 10 секунд');
+      toast('Запущен быстрый тест на 10 секунд');
     }
 
-    function addDistraction() {
-      state.sessionDistractions += 1;
-      updateLiveSessionMetrics();
-      showToast(`Зафиксировано отвлечение (#${state.sessionDistractions})`);
+    /* Счётчик отвлечений */
+    function countDistraction() {
+      app.distractions += 1;
+      renderLiveCounters();
+      toast(`Записано отвлечение (${app.distractions})`);
     }
 
-    function updateLiveSessionMetrics() {
-      const studyMins = Math.max(0, Math.round(state.studySecondsAccumulated / 60));
-      const effectiveHours = Math.max(state.studySecondsAccumulated / 3600, 1 / 60);
-      const rate = state.studySecondsAccumulated > 0
-        ? (state.sessionDistractions / effectiveHours)
-        : 0;
+    function renderLiveCounters() {
+      const mins = Math.floor(app.workedSeconds / 60);
+      const hours = Math.max(app.workedSeconds / 3600, 1 / 60);
+      const rate = app.workedSeconds > 0 ? (app.distractions / hours) : 0;
 
-      document.getElementById('liveDistractionsVal').textContent = state.sessionDistractions;
-      document.getElementById('liveRateVal').textContent = rate.toFixed(1);
-      document.getElementById('liveStudyMinutesVal').textContent = `${studyMins} мин`;
-      document.getElementById('liveTasksDoneVal').textContent = state.tasks.filter(t => t.done).length;
+      document.getElementById('statDistCount').textContent = app.distractions;
+      document.getElementById('statWorkedMins').textContent = `${mins} мин`;
+      document.getElementById('statDistPerHour').textContent = rate.toFixed(1);
     }
 
-    function resetCurrentSession() {
+    function resetSessionCounters() {
       pauseTimer();
-      state.normalElapsedSeconds = 0;
-      state.studySecondsAccumulated = 0;
-      state.completedIntervals = 0;
-      state.sessionDistractions = 0;
+      app.normalSeconds = 0;
+      app.workedSeconds = 0;
+      app.circles = 0;
+      app.distractions = 0;
       resetTimer();
-      updateLiveSessionMetrics();
-      showToast('Счётчики текущей сессии обнулены');
+      toast('Счётчики сброшены');
     }
 
-    function finishSessionToDiary() {
+    function sendToDiary() {
       pauseTimer();
-      const recordedMins = Math.max(1, Math.round(state.studySecondsAccumulated / 60));
-      const doneTasks = state.tasks.filter(t => t.done).length;
+      const mins = Math.max(1, Math.round(app.workedSeconds / 60));
+      const doneHw = app.hw.filter(x => x.done).length;
 
-      document.getElementById('diaryMode').value = state.workMode;
-      document.getElementById('diaryMinutes').value = recordedMins;
-      document.getElementById('diaryDistractions').value = state.sessionDistractions;
-      document.getElementById('diaryTasks').value = doneTasks;
+      document.getElementById('dDay').value = `День ${app.diary.length + 1}`;
+      document.getElementById('dMode').value = app.mode;
+      document.getElementById('dMinutes').value = mins;
+      document.getElementById('dDistractions').value = app.distractions;
+      document.getElementById('dTasks').value = doneHw;
+      updateDiaryHint();
 
-      updateDiaryPreviewRate();
-      switchTab('diary');
-      showToast('Данные сессии перенесены в дневник. Укажите усталость и сохраните.');
+      document.querySelector('[data-tab="diary"]').click();
+      toast('Данные перенесены в дневник, осталось выбрать усталость');
     }
 
-    /* ==========================================================================
-       Вкладка 3: Дневник наблюдений и автоматический расчёт частоты в час
-       ========================================================================== */
-    function initScaleButtons() {
-      const fWrap = document.getElementById('fatigueScaleBtns');
-      const pWrap = document.getElementById('prodScaleBtns');
-
-      for (let i = 1; i <= 10; i++) {
-        const fb = document.createElement('button');
-        fb.type = 'button';
-        fb.className = 'scale-btn' + (i === state.selectedFatigue ? ' active-fatigue' : '');
-        fb.textContent = i;
-        fb.onclick = () => {
-          state.selectedFatigue = i;
-          document.getElementById('fatigueValLabel').textContent = i;
-          fWrap.querySelectorAll('.scale-btn').forEach((b, idx) => {
-            b.classList.toggle('active-fatigue', idx + 1 === i);
-          });
-        };
-        fWrap.appendChild(fb);
-
-        const pb = document.createElement('button');
-        pb.type = 'button';
-        pb.className = 'scale-btn' + (i === state.selectedProductivity ? ' active' : '');
-        pb.textContent = i;
-        pb.onclick = () => {
-          state.selectedProductivity = i;
-          document.getElementById('prodValLabel').textContent = i;
-          pWrap.querySelectorAll('.scale-btn').forEach((b, idx) => {
-            b.classList.toggle('active', idx + 1 === i);
-          });
-        };
-        pWrap.appendChild(pb);
-      }
-    }
-
-    function updateDiaryPreviewRate() {
-      const mins = Math.max(1, Number(document.getElementById('diaryMinutes').value) || 1);
-      const dist = Math.max(0, Number(document.getElementById('diaryDistractions').value) || 0);
-      const hours = mins / 60;
-      const rate = dist / hours;
-
-      document.getElementById('previewRateBadge').textContent = `Частота: ${rate.toFixed(2)} отв./час`;
-      document.getElementById('diaryRateFormulaText').textContent =
-        `${rate.toFixed(2)} отвлечения/час (${dist} / ${hours.toFixed(2)} ч)`;
-    }
-
-    document.getElementById('diaryForm').addEventListener('submit', (e) => {
-      e.preventDefault();
-      const date = document.getElementById('diaryDate').value || new Date().toISOString().slice(0, 10);
-      const mode = document.getElementById('diaryMode').value;
-      const minutes = Math.max(1, Number(document.getElementById('diaryMinutes').value) || 1);
-      const tasks = Math.max(0, Number(document.getElementById('diaryTasks').value) || 0);
-      const distractions = Math.max(0, Number(document.getElementById('diaryDistractions').value) || 0);
-
-      state.diary.push({
-        id: Date.now(),
-        date,
-        mode,
-        minutes,
-        tasks,
-        distractions,
-        fatigue: state.selectedFatigue,
-        productivity: state.selectedProductivity
+    /* Чек-лист подготовки */
+    function renderPrep() {
+      const boxes = document.querySelectorAll('.prep-cb');
+      let count = 0;
+      boxes.forEach((cb, i) => {
+        cb.checked = !!app.prep[i];
+        cb.closest('.prep-item').classList.toggle('checked', cb.checked);
+        if (cb.checked) count++;
       });
+      const pct = Math.round((count / 4) * 100);
+      document.getElementById('prepPctBadge').textContent = `Готово: ${pct}%`;
+      document.getElementById('prepBarFill').style.width = pct + '%';
+    }
 
-      saveDiary();
-      renderDiaryTable();
-      showToast('Запись сохранена в дневник наблюдений');
+    document.querySelectorAll('.prep-cb').forEach(cb => {
+      cb.addEventListener('change', e => {
+        app.prep[Number(e.target.dataset.i)] = e.target.checked;
+        saveData();
+        renderPrep();
+      });
     });
 
-    function deleteDiaryRow(id) {
-      state.diary = state.diary.filter(row => row.id !== id);
-      saveDiary();
-      renderDiaryTable();
-      showToast('Запись удалена');
-    }
+    /* Список домашки */
+    function renderHw() {
+      const box = document.getElementById('hwList');
+      const done = app.hw.filter(x => x.done).length;
+      document.getElementById('hwCountPill').textContent = `Сделано: ${done} из ${app.hw.length}`;
 
-    function restoreDemoData() {
-      state.diary = [...DEFAULT_DIARY];
-      saveDiary();
-      renderDiaryTable();
-      renderStatistics();
-      showToast('Загружены данные 6-дневного эксперимента');
-    }
-
-    function renderDiaryTable() {
-      const tbody = document.getElementById('diaryTableBody');
-      if (state.diary.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="9" style="text-align:center; color:var(--text-light); padding:20px;">Записей пока нет. Добавьте сессию выше или загрузите демо-данные.</td></tr>`;
+      if (!app.hw.length) {
+        box.innerHTML = `<div style="text-align:center; color:var(--light); padding:14px; font-size:14px;">Задач пока нет</div>`;
         return;
       }
 
-      tbody.innerHTML = state.diary.map(row => {
-        const rate = (row.distractions / (row.minutes / 60)).toFixed(2);
-        const modeBadge = row.mode === 'focus'
-          ? `<span class="badge badge-blue">Концентрация</span>`
-          : `<span class="badge badge-amber">Обычный</span>`;
+      const tags = {
+        urgent: { text: 'Срочно', cls: 'pill-red' },
+        normal: { text: 'Обычный', cls: 'pill-blue' },
+        later: { text: 'Потом', cls: 'pill-gray' }
+      };
+
+      box.innerHTML = app.hw.map(item => {
+        const t = tags[item.priority] || tags.normal;
+        return `
+          <div class="hw-item ${item.done ? 'done' : ''}">
+            <label class="hw-left">
+              <input type="checkbox" ${item.done ? 'checked' : ''} onchange="toggleHw(${item.id})" />
+              <span class="hw-title">${esc(item.text)}</span>
+            </label>
+            <div style="display:flex; align-items:center; gap:6px;">
+              <span class="pill ${t.cls}">${t.text}</span>
+              <button type="button" class="btn-del" onclick="removeHw(${item.id})" title="Удалить">✕</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    document.getElementById('hwForm').addEventListener('submit', e => {
+      e.preventDefault();
+      const inp = document.getElementById('hwInput');
+      const text = inp.value.trim();
+      if (!text) return;
+      app.hw.unshift({
+        id: Date.now(),
+        text,
+        priority: document.getElementById('hwPriority').value,
+        done: false
+      });
+      inp.value = '';
+      saveData();
+      renderHw();
+    });
+
+    function toggleHw(id) {
+      const item = app.hw.find(x => x.id === id);
+      if (item) {
+        item.done = !item.done;
+        saveData();
+        renderHw();
+      }
+    }
+
+    function removeHw(id) {
+      app.hw = app.hw.filter(x => x.id !== id);
+      saveData();
+      renderHw();
+    }
+
+    /* Дневник */
+    function initScales() {
+      const fBox = document.getElementById('fatigueScale');
+      for (let i = 1; i <= 10; i++) {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'scale-btn' + (i === app.selFatigue ? ' sel-fatigue' : '');
+        b.textContent = i;
+        b.onclick = () => {
+          app.selFatigue = i;
+          document.getElementById('fatigueText').textContent = i;
+          fBox.querySelectorAll('.scale-btn').forEach((el, idx) => {
+            el.classList.toggle('sel-fatigue', idx + 1 === i);
+          });
+        };
+        fBox.appendChild(b);
+      }
+
+      const pBox = document.getElementById('prodScale');
+      for (let i = 1; i <= 5; i++) {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'scale-btn' + (i === app.selProd ? ' sel-prod' : '');
+        b.textContent = i;
+        b.onclick = () => {
+          app.selProd = i;
+          document.getElementById('prodText').textContent = i;
+          pBox.querySelectorAll('.scale-btn').forEach((el, idx) => {
+            el.classList.toggle('sel-prod', idx + 1 === i);
+          });
+        };
+        pBox.appendChild(b);
+      }
+    }
+
+    function updateDiaryHint() {
+      const mins = Math.max(1, Number(document.getElementById('dMinutes').value) || 1);
+      const dist = Math.max(0, Number(document.getElementById('dDistractions').value) || 0);
+      const rate = (dist / (mins / 60)).toFixed(2);
+      document.getElementById('diaryRateHint').textContent = `Отвлечений в час: ${rate}`;
+    }
+
+    document.getElementById('diaryForm').addEventListener('submit', e => {
+      e.preventDefault();
+      app.diary.push({
+        id: Date.now(),
+        day: document.getElementById('dDay').value.trim() || `День ${app.diary.length + 1}`,
+        mode: document.getElementById('dMode').value,
+        tasks: Math.max(0, Number(document.getElementById('dTasks').value) || 0),
+        minutes: Math.max(1, Number(document.getElementById('dMinutes').value) || 1),
+        distractions: Math.max(0, Number(document.getElementById('dDistractions').value) || 0),
+        fatigue: app.selFatigue,
+        prod: app.selProd
+      });
+      saveData();
+      renderDiary();
+      toast('Запись добавлена в дневник');
+    });
+
+    function deleteDiaryRow(id) {
+      app.diary = app.diary.filter(x => x.id !== id);
+      saveData();
+      renderDiary();
+    }
+
+    function resetToProjectData() {
+      app.diary = [...PROJECT_DIARY];
+      saveData();
+      renderDiary();
+      renderCharts();
+      toast('Загружены 6 дней из исследования');
+    }
+
+    function clearDiary() {
+      app.diary = [];
+      saveData();
+      renderDiary();
+      renderCharts();
+      toast('Дневник очищен');
+    }
+
+    function renderDiary() {
+      const tbody = document.getElementById('diaryBody');
+      if (!app.diary.length) {
+        tbody.innerHTML = `<tr><td colspan="9" style="text-align:center; color:var(--light); padding:18px;">Записей нет. Добавь сессию выше или верни данные из проекта.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = app.diary.map(r => {
+        const rate = (r.distractions / (r.minutes / 60)).toFixed(2);
+        const badge = r.mode === 'focus'
+          ? `<span class="pill pill-blue">Фокус</span>`
+          : `<span class="pill pill-amber">Обычный</span>`;
         return `
           <tr>
-            <td><strong>${escapeHtml(row.date)}</strong></td>
-            <td>${modeBadge}</td>
-            <td>${row.minutes} мин</td>
-            <td>${row.tasks}</td>
-            <td>${row.distractions}</td>
+            <td><strong>${esc(r.day)}</strong></td>
+            <td>${badge}</td>
+            <td>${r.tasks}</td>
+            <td>${r.minutes} мин</td>
+            <td>${r.distractions}</td>
             <td><strong>${rate}</strong></td>
-            <td>${row.fatigue}/10</td>
-            <td>${row.productivity}/10</td>
-            <td><button type="button" class="btn btn-ghost-danger" onclick="deleteDiaryRow(${row.id})">✕</button></td>
+            <td>${r.fatigue}/10</td>
+            <td>${r.prod}/5</td>
+            <td><button type="button" class="btn-del" onclick="deleteDiaryRow(${r.id})">✕</button></td>
           </tr>
         `;
       }).join('');
     }
 
-    /* ==========================================================================
-       Вкладка 4: Статистика и автономные SVG-графики
-       ========================================================================== */
-    function computeStats() {
-      const all = state.diary;
-      const normal = all.filter(r => r.mode === 'normal');
-      const focus = all.filter(r => r.mode === 'focus');
-
+    /* Расчёты и 4 SVG-графика */
+    function getAverages() {
+      const norm = app.diary.filter(r => r.mode === 'normal');
+      const foc = app.diary.filter(r => r.mode === 'focus');
       const avg = (arr, fn) => arr.length ? arr.reduce((s, x) => s + fn(x), 0) / arr.length : 0;
 
-      const totalMinutes = all.reduce((s, r) => s + r.minutes, 0);
-      const totalIntervals = Math.floor(focus.reduce((s, r) => s + r.minutes, 0) / 25);
+      const nTime = avg(norm, r => r.minutes);
+      const fTime = avg(foc, r => r.minutes);
 
-      const normTime = avg(normal, r => r.minutes);
-      const focTime = avg(focus, r => r.minutes);
+      const nDist = avg(norm, r => r.distractions);
+      const fDist = avg(foc, r => r.distractions);
 
-      const normDist = avg(normal, r => r.distractions);
-      const focDist = avg(focus, r => r.distractions);
+      const nRate = avg(norm, r => r.distractions / (r.minutes / 60));
+      const fRate = avg(foc, r => r.distractions / (r.minutes / 60));
 
-      const normRate = avg(normal, r => r.distractions / (r.minutes / 60));
-      const focRate = avg(focus, r => r.distractions / (r.minutes / 60));
+      const nFat = avg(norm, r => r.fatigue);
+      const fFat = avg(foc, r => r.fatigue);
 
-      const normFatigue = avg(normal, r => r.fatigue);
-      const focFatigue = avg(focus, r => r.fatigue);
-
-      const pctChange = (before, after) => {
-        if (!before) return 0;
-        return ((after - before) / before) * 100;
-      };
+      const pct = (a, b) => a ? (((b - a) / a) * 100).toFixed(1) : '0.0';
 
       return {
-        totalMinutes,
-        totalIntervals,
-        hasBoth: normal.length > 0 && focus.length > 0,
-        normTime, focTime, timeDiffPct: pctChange(normTime, focTime),
-        normDist, focDist, distDiffPct: pctChange(normDist, focDist),
-        normRate, focRate, rateDiffPct: pctChange(normRate, focRate),
-        normFatigue, focFatigue, fatigueDiff: focFatigue - normFatigue
+        hasBoth: norm.length > 0 && foc.length > 0,
+        nTime, fTime, timePct: pct(nTime, fTime),
+        nDist, fDist, distPct: pct(nDist, fDist),
+        nRate, fRate, ratePct: pct(nRate, fRate),
+        nFat, fFat, fatDiff: (fFat - nFat).toFixed(1)
       };
     }
 
-    function renderGroupedBarSVG(groups) {
-      // groups: [{ label, normalVal, focusVal, unit }]
-      const width = 460;
-      const height = 240;
-      const padLeft = 42;
-      const padBottom = 46;
-      const padTop = 28;
-      const chartH = height - padTop - padBottom;
-      const groupW = (width - padLeft - 20) / groups.length;
+    function buildCompareSvg(valNormal, valFocus, decimals, suffix) {
+      const w = 360;
+      const h = 210;
+      const baseLine = 172;
+      const maxH = 120;
+      const maxVal = Math.max(1, valNormal, valFocus) * 1.15;
 
-      const maxVal = Math.max(1, ...groups.flatMap(g => [g.normalVal, g.focusVal])) * 1.18;
-
-      let barsSvg = '';
-      groups.forEach((g, idx) => {
-        const cx = padLeft + idx * groupW + groupW / 2;
-        const barW = 36;
-        const h1 = (g.normalVal / maxVal) * chartH;
-        const h2 = (g.focusVal / maxVal) * chartH;
-        const y1 = padTop + chartH - h1;
-        const y2 = padTop + chartH - h2;
-
-        barsSvg += `
-          <rect x="${cx - barW - 4}" y="${y1}" width="${barW}" height="${h1}" rx="6" fill="#F59E0B" />
-          <text x="${cx - barW / 2 - 4}" y="${y1 - 6}" text-anchor="middle" font-size="11" font-weight="700" fill="#B45309">${g.normalVal.toFixed(g.decimals)}</text>
-
-          <rect x="${cx + 4}" y="${y2}" width="${barW}" height="${h2}" rx="6" fill="#2563EB" />
-          <text x="${cx + barW / 2 + 4}" y="${y2 - 6}" text-anchor="middle" font-size="11" font-weight="700" fill="#1D4ED8">${g.focusVal.toFixed(g.decimals)}</text>
-
-          <text x="${cx}" y="${height - 16}" text-anchor="middle" font-size="12" font-weight="600" fill="#334155">${g.label}</text>
-        `;
-      });
+      const h1 = (valNormal / maxVal) * maxH;
+      const h2 = (valFocus / maxVal) * maxH;
+      const y1 = baseLine - h1;
+      const y2 = baseLine - h2;
 
       return `
-        <svg viewBox="0 0 ${width} ${height}" style="width:100%; height:auto; display:block;">
-          <line x1="${padLeft}" y1="${padTop + chartH}" x2="${width - 12}" y2="${padTop + chartH}" stroke="#CBD5E1" stroke-width="1.5" />
-          ${barsSvg}
-          <rect x="${padLeft}" y="6" width="12" height="12" rx="3" fill="#F59E0B" />
-          <text x="${padLeft + 18}" y="16" font-size="11" font-weight="600" fill="#475569">Обычный режим</text>
-          <rect x="${padLeft + 135}" y="6" width="12" height="12" rx="3" fill="#2563EB" />
-          <text x="${padLeft + 153}" y="16" font-size="11" font-weight="600" fill="#475569">Режим концентрации (FOCUS 25)</text>
+        <svg viewBox="0 0 ${w} ${h}" style="width:100%; height:auto; display:block;">
+          <line x1="30" y1="${baseLine}" x2="330" y2="${baseLine}" stroke="#1E293B" stroke-width="2" />
+
+          <rect x="75" y="${y1}" width="72" height="${h1}" rx="8" fill="#D97706" stroke="#1E293B" stroke-width="1.5" />
+          <text x="111" y="${y1 - 8}" text-anchor="middle" font-size="14" font-weight="800" fill="#1E293B">${valNormal.toFixed(decimals)}${suffix}</text>
+          <text x="111" y="194" text-anchor="middle" font-size="13" font-weight="700" fill="#475569">Обычный режим</text>
+
+          <rect x="213" y="${y2}" width="72" height="${h2}" rx="8" fill="#2563EB" stroke="#1E293B" stroke-width="1.5" />
+          <text x="249" y="${y2 - 8}" text-anchor="middle" font-size="14" font-weight="800" fill="#1E293B">${valFocus.toFixed(decimals)}${suffix}</text>
+          <text x="249" y="194" text-anchor="middle" font-size="13" font-weight="700" fill="#2563EB">Режим фокуса</text>
         </svg>
       `;
     }
 
-    function renderTrendSVG() {
-      const rows = state.diary;
-      if (rows.length === 0) {
-        return `<div style="padding:20px; color:var(--text-light); text-align:center;">Нет данных для построения графика</div>`;
+    function renderCharts() {
+      const s = getAverages();
+
+      document.getElementById('summaryCards').innerHTML = `
+        <div class="stat-card">
+          <div class="lbl">Время на домашку</div>
+          <div class="val">${s.nTime.toFixed(0)} vs ${s.fTime.toFixed(0)} мин</div>
+          <div class="diff">${s.hasBoth ? s.timePct + '%' : 'Добавь оба режима'}</div>
+        </div>
+        <div class="stat-card">
+          <div class="lbl">Отвлечения за вечер</div>
+          <div class="val">${s.nDist.toFixed(0)} vs ${s.fDist.toFixed(0)} раз</div>
+          <div class="diff">${s.hasBoth ? s.distPct + '%' : 'Добавь оба режима'}</div>
+        </div>
+        <div class="stat-card">
+          <div class="lbl">Отвлечения в час</div>
+          <div class="val">${s.nRate.toFixed(1)} vs ${s.fRate.toFixed(2)}</div>
+          <div class="diff">${s.hasBoth ? s.ratePct + '%' : 'Добавь оба режима'}</div>
+        </div>
+        <div class="stat-card">
+          <div class="lbl">Усталость (1-10)</div>
+          <div class="val">${s.nFat.toFixed(0)} vs ${s.fFat.toFixed(0)}</div>
+          <div class="diff">${s.hasBoth ? s.fatDiff + ' балла' : 'Добавь оба режима'}</div>
+        </div>
+      `;
+
+      document.getElementById('svgChartTime').innerHTML = buildCompareSvg(s.nTime, s.fTime, 0, ' мин');
+      document.getElementById('svgChartDist').innerHTML = buildCompareSvg(s.nDist, s.fDist, 0, '');
+      document.getElementById('svgChartRate').innerHTML = buildCompareSvg(s.nRate, s.fRate, 2, '/ч');
+      document.getElementById('svgChartFatigue').innerHTML = buildCompareSvg(s.nFat, s.fFat, 1, '');
+    }
+
+    /* Умные советы по данным из дневника */
+    function renderTips() {
+      const s = getAverages();
+      const focusEntries = app.diary.filter(r => r.mode === 'focus');
+      const tips = [];
+
+      if (focusEntries.length < 3) {
+        tips.push({
+          cls: 'warn',
+          title: 'Мало записей в режиме фокуса',
+          text: 'Попробуй поработать по таймеру 25/5 хотя бы 3 учебных вечера подряд и запиши результаты в дневник, чтобы увидеть честную разницу.'
+        });
       }
 
-      const width = 960;
-      const height = 240;
-      const padL = 44;
-      const padR = 24;
-      const padT = 30;
-      const padB = 42;
-      const plotW = width - padL - padR;
-      const plotH = height - padT - padB;
-
-      const maxVal = Math.max(10, ...rows.map(r => Math.max(r.distractions, r.fatigue))) * 1.15;
-      const stepX = rows.length > 1 ? plotW / (rows.length - 1) : plotW / 2;
-
-      const ptsDist = [];
-      const ptsFatigue = [];
-      let labelsSvg = '';
-
-      rows.forEach((r, idx) => {
-        const x = rows.length > 1 ? padL + idx * stepX : padL + plotW / 2;
-        const yD = padT + plotH - (r.distractions / maxVal) * plotH;
-        const yF = padT + plotH - (r.fatigue / maxVal) * plotH;
-        ptsDist.push(`${x},${yD}`);
-        ptsFatigue.push(`${x},${yF}`);
-
-        const shortDate = r.date.slice(5);
-        const modeTag = r.mode === 'focus' ? 'F25' : 'Обычн.';
-        labelsSvg += `
-          <circle cx="${x}" cy="${yD}" r="5" fill="#F59E0B" />
-          <text x="${x}" y="${yD - 9}" text-anchor="middle" font-size="11" font-weight="700" fill="#B45309">${r.distractions}</text>
-
-          <circle cx="${x}" cy="${yF}" r="5" fill="#2563EB" />
-          <text x="${x}" y="${yF + 17}" text-anchor="middle" font-size="11" font-weight="700" fill="#1D4ED8">${r.fatigue}</text>
-
-          <text x="${x}" y="${height - 18}" text-anchor="middle" font-size="11" font-weight="600" fill="#334155">${shortDate}</text>
-          <text x="${x}" y="${height - 5}" text-anchor="middle" font-size="10" fill="#64748B">${modeTag}</text>
-        `;
-      });
-
-      return `
-        <svg viewBox="0 0 ${width} ${height}" style="width:100%; height:auto; display:block;">
-          <line x1="${padL}" y1="${padT + plotH}" x2="${width - padR}" y2="${padT + plotH}" stroke="#CBD5E1" stroke-width="1.5" />
-          ${rows.length > 1 ? `<polyline fill="none" stroke="#F59E0B" stroke-width="3" points="${ptsDist.join(' ')}" />` : ''}
-          ${rows.length > 1 ? `<polyline fill="none" stroke="#2563EB" stroke-width="3" stroke-dasharray="6 4" points="${ptsFatigue.join(' ')}" />` : ''}
-          ${labelsSvg}
-          <rect x="${padL}" y="6" width="12" height="12" rx="3" fill="#F59E0B" />
-          <text x="${padL + 18}" y="16" font-size="12" font-weight="600" fill="#475569">Количество отвлечений за вечер</text>
-          <rect x="${padL + 240}" y="6" width="12" height="12" rx="3" fill="#2563EB" />
-          <text x="${padL + 258}" y="16" font-size="12" font-weight="600" fill="#475569">Субъективный уровень усталости (1–10 баллов)</text>
-        </svg>
-      `;
-    }
-
-    function renderStatistics() {
-      const s = computeStats();
-      const hoursTotal = (s.totalMinutes / 60).toFixed(1);
-
-      const timeSub = s.hasBoth
-        ? `${s.normTime.toFixed(0)} → ${s.focTime.toFixed(0)} мин (${s.timeDiffPct.toFixed(0)}%)`
-        : 'Добавьте оба режима для сравнения';
-
-      const rateSub = s.hasBoth
-        ? `${s.normRate.toFixed(2)} → ${s.focRate.toFixed(2)} /ч (${s.rateDiffPct.toFixed(1)}%)`
-        : 'Авторасчёт отвлечений в час';
-
-      document.getElementById('kpiGrid').innerHTML = `
-        <div class="kpi-card">
-          <div class="kpi-label">Общее время занятий</div>
-          <div class="kpi-value">${s.totalMinutes} мин</div>
-          <div class="kpi-sub" style="color: var(--primary);">Всего ${hoursTotal} ч учебной работы</div>
-        </div>
-        <div class="kpi-card">
-          <div class="kpi-label">Завершено 25-мин интервалов</div>
-          <div class="kpi-value">${s.totalIntervals}</div>
-          <div class="kpi-sub" style="color: var(--success-hover);">В режиме концентрации FOCUS 25</div>
-        </div>
-        <div class="kpi-card">
-          <div class="kpi-label">Среднее время на ДЗ (FOCUS 25)</div>
-          <div class="kpi-value">${s.focTime ? s.focTime.toFixed(0) + ' мин' : '—'}</div>
-          <div class="kpi-sub" style="color: var(--success-hover);">${timeSub}</div>
-        </div>
-        <div class="kpi-card">
-          <div class="kpi-label">Частота отвлечений в час</div>
-          <div class="kpi-value">${s.focRate ? s.focRate.toFixed(2) + ' /ч' : '—'}</div>
-          <div class="kpi-sub" style="color: var(--success-hover);">${rateSub}</div>
-        </div>
-      `;
-
-      document.getElementById('comparisonChart1').innerHTML = renderGroupedBarSVG([
-        { label: 'Среднее время ДЗ (мин)', normalVal: s.normTime, focusVal: s.focTime, decimals: 0 },
-        { label: 'Отвлечений за вечер (раз)', normalVal: s.normDist, focusVal: s.focDist, decimals: 1 }
-      ]);
-
-      document.getElementById('comparisonChart2').innerHTML = renderGroupedBarSVG([
-        { label: 'Частота отвлечений (в час)', normalVal: s.normRate, focusVal: s.focRate, decimals: 2 },
-        { label: 'Уровень усталости (1–10)', normalVal: s.normFatigue, focusVal: s.focFatigue, decimals: 1 }
-      ]);
-
-      document.getElementById('trendChart').innerHTML = renderTrendSVG();
-    }
-
-    /* ==========================================================================
-       Вкладка 5: Персональные рекомендации на основе статистики пользователя
-       ========================================================================== */
-    function renderRecommendations() {
-      const s = computeStats();
-      const list = [];
-
-      if (s.hasBoth && s.rateDiffPct <= -30) {
-        list.push({
+      if (s.fRate > 2.5 || (!focusEntries.length && s.nRate > 3)) {
+        tips.push({
+          cls: 'warn',
+          title: 'Слишком много отвлечений в час',
+          text: 'Похоже, телефон всё ещё лежит экраном вверх рядом с тетрадью. Включи режим «Не беспокоить» и убери смартфон в рюкзак или на полку до 5-минутного перерыва.'
+        });
+      } else if (focusEntries.length > 0) {
+        tips.push({
           cls: 'good',
-          title: `Отличный результат: частота отвлечений снизилась на ${Math.abs(s.rateDiffPct).toFixed(1)}%`,
-          text: 'Ваш опыт подтверждает эффективность сочетания режима «Не беспокоить» и 25-минутных интервалов. Продолжайте использовать FOCUS 25 при подготовке к профильным предметам.'
+          title: `Отличный контроль внимания (${s.fRate.toFixed(2)} отв./час)`,
+          text: 'В режиме фокуса ты почти не дёргаешься на сообщения. Продолжай проверять мессенджеры строго в 5-минутные паузы между кругами.'
         });
       }
 
-      if (s.focRate > 2.5 || (!s.focRate && s.normRate > 3)) {
-        list.push({
-          cls: 'highlight',
-          title: 'Высокая частота цифровых отвлечений',
-          text: 'Рекомендуется на время 25-минутного интервала включать системный режим «Фокус / Не беспокоить» и убирать телефон экраном вниз за пределы прямого поля зрения.'
+      if (s.fFat >= 7 || (!focusEntries.length && s.nFat >= 7)) {
+        tips.push({
+          cls: '',
+          title: 'Высокая усталость к концу вечера (7+ баллов)',
+          text: 'Ставь самую сложную домашку (математику, физику или сочинение) на первые два 25-минутных интервала, пока голова свежая. В перерывах отходи от экрана.'
         });
       } else {
-        list.push({
-          cls: 'highlight',
-          title: 'Стабильный контроль внимания',
-          text: 'Частота отвлечений в режиме концентрации находится на низком уровне. Проверяйте мессенджеры строго в 5-минутные перерывы, чтобы избежать эффекта «остаточного внимания».'
+        tips.push({
+          cls: 'good',
+          title: 'Нормальный уровень усталости',
+          text: 'Короткие перерывы по 5 минут помогают не выгорать. После 3-4 кругов подряд делай большую паузу на 15-20 минут.'
         });
       }
 
-      if ((s.focFatigue || s.normFatigue) >= 7) {
-        list.push({
-          cls: '',
-          title: 'Повышенный уровень вечерней усталости (7+ баллов)',
-          text: 'Начинайте выполнение самых сложных письменных заданий в первые 1–2 интервала, а в 5-минутные перерывы полностью отходите от экрана и делайте лёгкую разминку.'
-        });
-      } else {
-        list.push({
-          cls: '',
-          title: 'Сбалансированная нагрузка и восстановление',
-          text: 'Уровень усталости после занятий умеренный. После каждых 3–4 интервалов по 25 минут делайте более длинный перерыв (15–20 минут).'
-        });
-      }
-
-      document.getElementById('recommendationsList').innerHTML = list.map(item => `
-        <div class="advice-item ${item.cls}">
-          <div>
-            <div style="font-weight: 700; font-size: 14px; margin-bottom: 4px; color: var(--text-main);">${item.title}</div>
-            <div style="font-size: 13px; color: var(--text-muted);">${item.text}</div>
-          </div>
+      document.getElementById('dynamicTips').innerHTML = tips.map(t => `
+        <div class="tip-box ${t.cls}">
+          <div style="font-weight: 800; font-size: 14px; margin-bottom: 4px;">${t.title}</div>
+          <div style="font-size: 13px; color: var(--muted);">${t.text}</div>
         </div>
       `).join('');
     }
 
-    /* ==========================================================================
-       Инициализация при загрузке страницы
-       ========================================================================== */
+    /* Старт */
     window.addEventListener('DOMContentLoaded', () => {
-      loadFromStorage();
-      document.getElementById('diaryDate').value = new Date().toISOString().slice(0, 10);
-
-      initScaleButtons();
-      updateDiaryPreviewRate();
-      renderTasks();
-      renderChecklist();
-      renderDiaryTable();
-      renderStatistics();
-      renderRecommendations();
-      updateHeaderSummary();
-      updateTimerUI();
+      loadData();
+      initScales();
+      updateDiaryHint();
+      renderPrep();
+      renderHw();
+      renderDiary();
+      renderCharts();
+      renderTips();
+      renderTimer();
     });
   </script>
 </body>
